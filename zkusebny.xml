@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" version="4.0" method="upgrade">
+    <name>COM_RESERVATION</name>
+    <author>Arpád Horák</author>
+    <creationDate>2025-10-26</creationDate>
+    <copyright>(C) 2025</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>xhoraka@gmail.com</authorEmail>
+    <authorUrl>https://www.arpad-horak.fun</authorUrl>
+    <version>1.0.0</version>
+    <description>COM_RESERVATION_XML_DESCRIPTION</description>
+
+    <namespace path="src">Joomla\Component\Reservation</namespace>
+
+    <files folder="site">
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <languages>
+        <language tag="en-GB">language/en-GB/com_reservation.ini</language>
+        <language tag="en-GB">language/en-GB/com_reservation.sys.ini</language>
+        <language tag="cs-CZ">language/cs-CZ/com_reservation.ini</language>
+        <language tag="cs-CZ">language/cs-CZ/com_reservation.sys.ini</language>
+    </languages>
+
+    <administration>
+        <menu img="class:calendar">COM_RESERVATION</menu>
+        <files folder="admin">
+            <folder>services</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages>
+            <language tag="en-GB">admin/language/en-GB/com_reservation.ini</language>
+            <language tag="en-GB">admin/language/en-GB/com_reservation.sys.ini</language>
+            <language tag="cs-CZ">admin/language/cs-CZ/com_reservation.ini</language>
+            <language tag="cs-CZ">admin/language/cs-CZ/com_reservation.sys.ini</language>
+        </languages>
+    </administration>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates</schemapath>
+        </schemas>
+    </update>
+</extension>
