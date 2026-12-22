@@ -1,0 +1,90 @@
+# Automatické vydání: po pushnutí tagu v<verze> (např. v6.1.2) workflow
+#   1. ověří, že verze v tagu odpovídá všem manifestům a že tag je na větvi main,
+#   2. zkontroluje syntaxi PHP a XML,
+#   3. sestaví balíček (./build.sh release) a vygeneruje updates.xml se SHA-256,
+#   4. vytvoří GitHub release s balíčkem,
+#   5. zapíše nový updates.xml do větve main (aktualizační server Joomly).
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout tagu
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Kontrola verze a větve
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          for f in zkusebny.xml package/pkg_zkusebny.xml plugins/webservices/zkusebny/zkusebny.xml; do
+            v=$(sed -n 's#.*<version>\(.*\)</version>.*#\1#p' "$f" | head -1)
+            if [ "$v" != "$VERSION" ]; then
+              echo "::error file=$f::Verze v manifestu je $v, tag je $GITHUB_REF_NAME"
+              exit 1
+            fi
+          done
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME neukazuje na commit z větve main"
+            exit 1
+          fi
+
+      - name: Kontrola syntaxe PHP a XML
+        run: |
+          php -v | head -1
+          find administrator site api plugins package -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          for f in $(find . -name '*.xml' -not -path './.git/*'); do
+            php -r 'libxml_use_internal_errors(true); if (!simplexml_load_file($argv[1])) { fwrite(STDERR, "Neplatné XML: {$argv[1]}\n"); exit(1); }' "$f"
+          done
+
+      - name: Sestavení balíčku
+        run: |
+          ./build.sh release
+          sha256sum dist/pkg_zkusebny.zip
+
+      - name: Vytvoření release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHA256=$(sha256sum dist/pkg_zkusebny.zip | cut -d' ' -f1)
+          cat > notes.md <<NOTES
+          ## Instalace
+          Stáhněte \`pkg_zkusebny.zip\` a nahrajte ho v administraci Joomly přes **Systém → Instalace → Rozšíření**. Weby s verzí 6.1.1 a novější dostanou aktualizaci samy v **Systém → Aktualizace**.
+
+          SHA-256: \`$SHA256\`
+
+          NOTES
+          gh release create "$GITHUB_REF_NAME" dist/pkg_zkusebny.zip \
+            --title "Zkušebny $VERSION" \
+            --notes-file notes.md \
+            --generate-notes \
+            --verify-tag
+
+      - name: Zápis updates.xml do main
+        run: |
+          cp updates.xml /tmp/updates.xml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B main origin/main
+          cp /tmp/updates.xml updates.xml
+          if git diff --quiet -- updates.xml; then
+            echo "updates.xml se nezměnil"
+            exit 0
+          fi
+          git add updates.xml
+          git commit -m "updates.xml: verze $VERSION"
+          git push origin main
