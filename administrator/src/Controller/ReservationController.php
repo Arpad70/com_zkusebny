@@ -13,6 +13,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Router\Route;
+use Zkusebny\Component\Zkusebny\Administrator\Helper\AccessHelper;
 use Zkusebny\Component\Zkusebny\Administrator\Helper\ZkusebnyHelper;
 
 class ReservationController extends FormController
@@ -55,19 +56,45 @@ class ReservationController extends FormController
         return true;
     }
 
-    /** Nová rezervace založená adminem: potvrzení zákazníkovi a adminovi. */
+    /**
+     * Po uložení: nová aktivní rezervace dostane potvrzení, zaplacená rezervace
+     * (i ručně označená, např. platba v hotovosti) jednou QR kód.
+     */
     protected function postSaveHook(BaseDatabaseModel $model, $validData = [])
     {
-        if (!empty($validData['id'])) {
-            return;
-        }
-
         $id    = (int) $model->getState($model->getName() . '.id');
         $table = $model->getTable();
 
-        if ($id && $table->load($id) && (int) $table->state === ZkusebnyHelper::STATE_ACTIVE) {
+        if (!$id || !$table->load($id) || (int) $table->state !== ZkusebnyHelper::STATE_ACTIVE) {
+            return;
+        }
+
+        if (empty($validData['id'])) {
             ZkusebnyHelper::reservationCreated((object) $table->getProperties());
         }
+
+        if ((int) $table->payment_status === 1 && AccessHelper::sendAccess($id)) {
+            $this->app->enqueueMessage(Text::_('COM_ZKUSEBNY_ACCESS_SENT'));
+        }
+    }
+
+    /** Znovu poslat zákazníkovi e-mail s QR kódem. */
+    public function resendAccess()
+    {
+        $this->checkToken('get');
+
+        $redirect = Route::_('index.php?option=com_zkusebny&view=reservations', false);
+
+        if (!$this->app->getIdentity()->authorise('core.edit', 'com_zkusebny')) {
+            $this->setRedirect($redirect, Text::_('COM_ZKUSEBNY_PERMISSION_DENIED'), 'error');
+
+            return false;
+        }
+
+        $ok = AccessHelper::sendAccess($this->input->getInt('id'), true);
+        $this->setRedirect($redirect, Text::_($ok ? 'COM_ZKUSEBNY_ACCESS_SENT' : 'COM_ZKUSEBNY_ACCESS_SEND_FAILED'), $ok ? 'message' : 'error');
+
+        return $ok;
     }
 
     protected function allowEdit($data = [], $key = 'id')

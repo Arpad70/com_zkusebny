@@ -67,6 +67,10 @@ class ReservationModel extends AdminModel
             $data['canceled_at'] = ZkusebnyHelper::nowSql();
         }
 
+        if ((int) ($data['payment_status'] ?? 0) === 1 && (!$old || (int) $old->payment_status !== 1)) {
+            $data['paid_at'] = ZkusebnyHelper::nowSql();
+        }
+
         return parent::save($data);
     }
 
@@ -141,7 +145,7 @@ class ReservationModel extends AdminModel
         }
 
         // Běžící rezervace zrušená adminem: cron ji už nevybere, zamkneme hned.
-        if ($running && $reservation->real_end > $now && !ShellyHelper::endSession()) {
+        if ($running && $reservation->real_end > $now && !ShellyHelper::endSession(\Zkusebny\Component\Zkusebny\Administrator\Helper\RoomHelper::get((int) $reservation->room_id))) {
             $this->setError(Text::_('COM_ZKUSEBNY_ERROR_DEVICE'));
         }
 

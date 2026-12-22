@@ -5,7 +5,7 @@
     <creationDate>2025-11-11</creationDate>
     <copyright>(C) 2025 Arpád Horák</copyright>
     <license>GPL-2.0-or-later</license>
-    <version>6.0.1</version>
+    <version>6.1.0</version>
     <description>COM_ZKUSEBNY_XML_DESCRIPTION</description>
 
     <namespace path="src">Zkusebny\Component\Zkusebny</namespace>
@@ -30,6 +30,12 @@
     <!-- Administrace: administrator/components/com_zkusebny -->
     <administration>
         <menu link="index.php?option=com_zkusebny">COM_ZKUSEBNY</menu>
+        <submenu>
+            <menu link="option=com_zkusebny&amp;view=reservations">COM_ZKUSEBNY_MENU_RESERVATIONS</menu>
+            <menu link="option=com_zkusebny&amp;view=rooms">COM_ZKUSEBNY_MENU_ROOMS</menu>
+            <menu link="option=com_zkusebny&amp;view=locations">COM_ZKUSEBNY_MENU_LOCATIONS</menu>
+            <menu link="option=com_zkusebny&amp;view=settings">COM_ZKUSEBNY_MENU_SETTINGS</menu>
+        </submenu>
         <files folder="administrator">
             <filename>access.xml</filename>
             <filename>config.xml</filename>
@@ -41,6 +47,7 @@
         </files>
         <languages>
             <language tag="cs-CZ">language/cs-CZ/com_zkusebny.ini</language>
+            <language tag="cs-CZ">language/cs-CZ/com_zkusebny.sys.ini</language>
         </languages>
     </administration>
 

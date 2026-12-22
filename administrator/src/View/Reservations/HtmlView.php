@@ -22,12 +22,18 @@ class HtmlView extends BaseHtmlView
 
     public $state;
 
+    public $filterForm;
+
+    public $activeFilters = [];
+
     public function display($tpl = null)
     {
         $model            = $this->getModel();
         $this->items      = $model->getItems();
         $this->pagination = $model->getPagination();
-        $this->state      = $model->getState();
+        $this->state         = $model->getState();
+        $this->filterForm    = $model->getFilterForm();
+        $this->activeFilters = $model->getActiveFilters();
 
         $this->addToolbar();
 
@@ -53,6 +59,8 @@ class HtmlView extends BaseHtmlView
         }
 
         if ($user->authorise('core.admin', 'com_zkusebny')) {
+            ToolbarHelper::link('index.php?option=com_zkusebny&view=rooms', 'COM_ZKUSEBNY_ROOMS_TITLE', 'music');
+            ToolbarHelper::link('index.php?option=com_zkusebny&view=locations', 'COM_ZKUSEBNY_LOCATIONS_TITLE', 'location');
             ToolbarHelper::link('index.php?option=com_zkusebny&view=settings', 'COM_ZKUSEBNY_SETTINGS_TITLE', 'cog');
             ToolbarHelper::preferences('com_zkusebny');
         }

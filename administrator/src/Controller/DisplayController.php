@@ -23,18 +23,22 @@ class DisplayController extends BaseController
         $layout = $this->input->get('layout', 'default');
         $id     = $this->input->getInt('id');
 
-        // Formulář smí otevřít jen ten, kdo prošel přes reservation.add / reservation.edit.
-        if ($view === 'reservation' && $layout === 'edit' && !$this->checkEditId('com_zkusebny.edit.reservation', $id)) {
+        // Formulář smí otevřít jen ten, kdo prošel přes <entita>.add / <entita>.edit.
+        $forms = ['reservation' => 'reservations', 'location' => 'locations', 'room' => 'rooms'];
+
+        if (isset($forms[$view]) && $layout === 'edit' && !$this->checkEditId('com_zkusebny.edit.' . $view, $id)) {
             if (!\count($this->app->getMessageQueue())) {
                 $this->setMessage(Text::sprintf('JLIB_APPLICATION_ERROR_UNHELD_ID', $id), 'error');
             }
 
-            $this->setRedirect(Route::_('index.php?option=com_zkusebny&view=reservations', false));
+            $this->setRedirect(Route::_('index.php?option=com_zkusebny&view=' . $forms[$view], false));
 
             return $this;
         }
 
-        if ($view === 'settings' && !$this->app->getIdentity()->authorise('core.admin', 'com_zkusebny')) {
+        // Nastavení, pobočky a zkušebny (vč. klíčů čteček) jsou konfigurace => core.admin.
+        if (\in_array($view, ['settings', 'locations', 'location', 'rooms', 'room'], true)
+            && !$this->app->getIdentity()->authorise('core.admin', 'com_zkusebny')) {
             $this->setRedirect(Route::_('index.php?option=com_zkusebny&view=reservations', false), Text::_('JERROR_ALERTNOAUTHOR'), 'error');
 
             return $this;

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Zkusebny\Component\Zkusebny\Administrator\Field">
+    <fields name="filter">
+        <field name="search" type="text" inputmode="search" label="COM_ZKUSEBNY_FILTER_SEARCH" hint="COM_ZKUSEBNY_FILTER_SEARCH_HINT" />
+
+        <field name="location_id" type="location" label="COM_ZKUSEBNY_FIELD_LOCATION" class="js-select-submit-on-change" default="">
+            <option value="">COM_ZKUSEBNY_FILTER_LOCATION</option>
+        </field>
+
+        <field name="room_id" type="room" label="COM_ZKUSEBNY_FIELD_ROOM" class="js-select-submit-on-change" default="">
+            <option value="">COM_ZKUSEBNY_FILTER_ROOM</option>
+        </field>
+
+        <field name="state" type="list" label="COM_ZKUSEBNY_FIELD_STATE" class="js-select-submit-on-change" default="">
+            <option value="">COM_ZKUSEBNY_FILTER_STATE</option>
+            <option value="1">COM_ZKUSEBNY_ACTIVE</option>
+            <option value="0">COM_ZKUSEBNY_ENDED</option>
+            <option value="-1">COM_ZKUSEBNY_CANCELED</option>
+        </field>
+
+        <field name="payment_status" type="list" label="COM_ZKUSEBNY_FIELD_PAYMENT" class="js-select-submit-on-change" default="">
+            <option value="">COM_ZKUSEBNY_FILTER_PAYMENT</option>
+            <option value="1">COM_ZKUSEBNY_PAYMENT_STATUS_PAID</option>
+            <option value="0">COM_ZKUSEBNY_PAYMENT_STATUS_UNPAID</option>
+        </field>
+
+        <field name="period" type="list" label="COM_ZKUSEBNY_FILTER_PERIOD" class="js-select-submit-on-change" default="">
+            <option value="">COM_ZKUSEBNY_FILTER_PERIOD_ALL</option>
+            <option value="upcoming">COM_ZKUSEBNY_FILTER_PERIOD_UPCOMING</option>
+            <option value="past">COM_ZKUSEBNY_FILTER_PERIOD_PAST</option>
+        </field>
+    </fields>
+
+    <fields name="list">
+        <field name="fullordering" type="list" label="JGLOBAL_SORT_BY" class="js-select-submit-on-change" default="a.slot_start DESC" validate="options">
+            <option value="a.slot_start ASC">COM_ZKUSEBNY_SORT_START_ASC</option>
+            <option value="a.slot_start DESC">COM_ZKUSEBNY_SORT_START_DESC</option>
+            <option value="a.id ASC">JGRID_HEADING_ID_ASC</option>
+            <option value="a.id DESC">JGRID_HEADING_ID_DESC</option>
+        </field>
+        <field name="limit" type="limit" label="JGLOBAL_LIST_LIMIT" default="25" class="js-select-submit-on-change" />
+    </fields>
+</form>

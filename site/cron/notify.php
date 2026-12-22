@@ -12,6 +12,7 @@ require __DIR__ . '/bootstrap.php';
 
 use Joomla\CMS\Language\Text;
 use Joomla\Database\ParameterType;
+use Zkusebny\Component\Zkusebny\Administrator\Helper\RoomHelper;
 use Zkusebny\Component\Zkusebny\Administrator\Helper\ZkusebnyHelper as H;
 
 $db     = H::db();
@@ -39,6 +40,7 @@ $query = $db->getQuery(true)
     ->select('*')
     ->from($db->quoteName('#__zkusebny_reservations'))
     ->where($db->quoteName('state') . ' = :state')
+    ->where($db->quoteName('payment_status') . ' = 1')
     ->where($db->quoteName('start_notified') . ' = 0')
     ->where($db->quoteName('unlock_time') . ' <= :now')
     ->where($db->quoteName('real_end') . ' > :now2')
@@ -48,7 +50,7 @@ $query = $db->getQuery(true)
 
 foreach ($db->setQuery($query)->loadObjectList() as $r) {
     if ($claim((int) $r->id, 'start_notified')) {
-        H::notifyUser(H::user((int) $r->user_id), Text::_('COM_ZKUSEBNY_NOTIFY_START_SUBJECT'), Text::_('COM_ZKUSEBNY_NOTIFY_START_BODY'), 'zk-start-' . (int) $r->id);
+        H::notifyUser(H::user((int) $r->user_id), Text::_('COM_ZKUSEBNY_NOTIFY_START_SUBJECT'), Text::sprintf('COM_ZKUSEBNY_NOTIFY_START_BODY', RoomHelper::label(RoomHelper::get((int) $r->room_id))), 'zk-start-' . (int) $r->id);
     }
 }
 
@@ -58,6 +60,7 @@ $query = $db->getQuery(true)
     ->select('*')
     ->from($db->quoteName('#__zkusebny_reservations'))
     ->where($db->quoteName('state') . ' = :state')
+    ->where($db->quoteName('payment_status') . ' = 1')
     ->where($db->quoteName('notified') . ' = 0')
     ->where($db->quoteName('real_end') . ' > :now')
     ->where($db->quoteName('real_end') . ' <= :limit')
@@ -67,6 +70,6 @@ $query = $db->getQuery(true)
 
 foreach ($db->setQuery($query)->loadObjectList() as $r) {
     if ($claim((int) $r->id, 'notified')) {
-        H::notifyUser(H::user((int) $r->user_id), Text::_('COM_ZKUSEBNY_NOTIFY_END_SUBJECT'), Text::_('COM_ZKUSEBNY_NOTIFY_END_BODY'), 'zk-end-' . (int) $r->id);
+        H::notifyUser(H::user((int) $r->user_id), Text::_('COM_ZKUSEBNY_NOTIFY_END_SUBJECT'), Text::sprintf('COM_ZKUSEBNY_NOTIFY_END_BODY', RoomHelper::get((int) $r->room_id)->title ?? '?'), 'zk-end-' . (int) $r->id);
     }
 }
