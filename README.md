@@ -151,4 +151,4 @@ Všechny časy se ukládají v UTC a zobrazují v časovém pásmu uživatele ne
 
 ## Licence
 
-GNU GPL, viz [LICENSE](LICENSE).
+GNU General Public License verze 3 nebo novější (GPL-3.0-or-later), viz [LICENSE](LICENSE).
