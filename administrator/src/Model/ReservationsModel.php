@@ -1,32 +1,41 @@
 <?php
+
+/**
+ * @package     com_zkusebny
+ * @license     GPL-2.0-or-later
+ */
+
 namespace Zkusebny\Component\Zkusebny\Administrator\Model;
+
+\defined('_JEXEC') or die;
 
 use Joomla\CMS\MVC\Model\ListModel;
 use Joomla\Database\QueryInterface;
 
 class ReservationsModel extends ListModel
 {
-    public function __construct($config = [])
+    public function __construct($config = [], ?\Joomla\CMS\MVC\Factory\MVCFactoryInterface $factory = null)
     {
         if (empty($config['filter_fields'])) {
             $config['filter_fields'] = [
                 'id', 'a.id',
                 'slot_start', 'a.slot_start',
                 'state', 'a.state',
-                'user_id', 'a.user_id'
+                'user_id', 'a.user_id',
             ];
         }
-        parent::__construct($config);
+
+        parent::__construct($config, $factory);
     }
 
     protected function getListQuery(): QueryInterface
     {
         $db = $this->getDatabase();
-        $query = $db->getQuery(true)
-            ->select(['a.*', 'u.name AS user_name'])
-            ->from('#__zkusebny_reservations AS a')
-            ->leftJoin('#__users AS u ON u.id = a.user_id');
 
-        return $query;
+        return $db->getQuery(true)
+            ->select(['a.*', $db->quoteName('u.name', 'user_name')])
+            ->from($db->quoteName('#__zkusebny_reservations', 'a'))
+            ->join('LEFT', $db->quoteName('#__users', 'u'), $db->quoteName('u.id') . ' = ' . $db->quoteName('a.user_id'))
+            ->order($db->quoteName('a.slot_start') . ' DESC');
     }
 }

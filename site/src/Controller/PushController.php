@@ -1,32 +1,59 @@
 <?php
+
+/**
+ * @package     com_zkusebny
+ * @license     GPL-2.0-or-later
+ */
+
 namespace Zkusebny\Component\Zkusebny\Site\Controller;
 
+\defined('_JEXEC') or die;
+
 use Joomla\CMS\MVC\Controller\BaseController;
-use Joomla\CMS\Factory;
+use Joomla\CMS\Session\Session;
+use Joomla\Database\ParameterType;
 
 class PushController extends BaseController
 {
     public function register()
     {
-        $input = Factory::getApplication()->input;
-        $userId = Factory::getUser()->id;
-        $playerId = $input->getString('player_id');
+        if (!Session::checkToken('post')) {
+            $this->sendJson(['success' => false, 'error' => 'Neplatný token'], 403);
 
-        if (!$userId || !$playerId) {
-            $this->sendJson(['success' => false, 'error' => 'Chybí data']);
             return;
         }
 
-        $db = Factory::getContainer()->get('DatabaseInterface');
-        $db->setQuery("REPLACE INTO #__zkusebny_push (user_id, player_id) VALUES (" . (int)$userId . ", " . $db->q($playerId) . ")")->execute();
+        $userId   = (int) $this->app->getIdentity()->id;
+        $playerId = substr($this->input->post->getString('player_id', ''), 0, 64);
+
+        if (!$userId || $playerId === '') {
+            $this->sendJson(['success' => false, 'error' => 'Chybí data'], 400);
+
+            return;
+        }
+
+        $db    = $this->getDatabase();
+        $query = 'REPLACE INTO ' . $db->quoteName('#__zkusebny_push')
+            . ' (' . $db->quoteName('user_id') . ', ' . $db->quoteName('player_id') . ') VALUES (:uid, :pid)';
+        $stmt  = $db->getQuery(true)->setQuery($query)
+            ->bind(':uid', $userId, ParameterType::INTEGER)
+            ->bind(':pid', $playerId);
+        $db->setQuery($stmt)->execute();
 
         $this->sendJson(['success' => true]);
     }
 
-    private function sendJson(array $data)
+    private function getDatabase(): \Joomla\Database\DatabaseInterface
     {
-        header('Content-Type: application/json');
+        return \Joomla\CMS\Factory::getContainer()->get(\Joomla\Database\DatabaseInterface::class);
+    }
+
+    private function sendJson(array $data, int $status = 200): void
+    {
+        $this->app->setHeader('status', $status, true);
+        $this->app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
+        $this->app->sendHeaders();
         echo json_encode($data);
-        Factory::getApplication()->close();
+        $this->app->close();
     }
 }

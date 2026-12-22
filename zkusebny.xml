@@ -1,59 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension type="component" version="4.0" method="upgrade">
-    <name>COM_RESERVATION</name>
+<extension type="component" method="upgrade">
+    <name>com_zkusebny</name>
     <author>Arpád Horák</author>
-    <creationDate>2025-10-26</creationDate>
-    <copyright>(C) 2025</copyright>
-    <license>GNU General Public License version 2 or later</license>
-    <authorEmail>xhoraka@gmail.com</authorEmail>
-    <authorUrl>https://www.arpad-horak.fun</authorUrl>
-    <version>1.0.0</version>
-    <description>COM_RESERVATION_XML_DESCRIPTION</description>
+    <creationDate>2025-11-11</creationDate>
+    <copyright>(C) 2025 Arpád Horák</copyright>
+    <license>GPL-2.0-or-later</license>
+    <version>6.0.1</version>
+    <description>COM_ZKUSEBNY_XML_DESCRIPTION</description>
 
-    <namespace path="src">Joomla\Component\Reservation</namespace>
+    <namespace path="src">Zkusebny\Component\Zkusebny</namespace>
 
+    <!-- Web: components/com_zkusebny -->
     <files folder="site">
+        <folder>cron</folder>
+        <folder>forms</folder>
         <folder>src</folder>
         <folder>tmpl</folder>
     </files>
 
+    <media destination="com_zkusebny" folder="media">
+        <folder>js</folder>
+        <folder>css</folder>
+    </media>
+
     <languages>
-        <language tag="en-GB">language/en-GB/com_reservation.ini</language>
-        <language tag="en-GB">language/en-GB/com_reservation.sys.ini</language>
-        <language tag="cs-CZ">language/cs-CZ/com_reservation.ini</language>
-        <language tag="cs-CZ">language/cs-CZ/com_reservation.sys.ini</language>
+        <language tag="cs-CZ">language/cs-CZ/com_zkusebny.ini</language>
     </languages>
 
+    <!-- Administrace: administrator/components/com_zkusebny -->
     <administration>
-        <menu img="class:calendar">COM_RESERVATION</menu>
-        <files folder="admin">
+        <menu link="index.php?option=com_zkusebny">COM_ZKUSEBNY</menu>
+        <files folder="administrator">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>forms</folder>
             <folder>services</folder>
+            <folder>sql</folder>
             <folder>src</folder>
             <folder>tmpl</folder>
         </files>
         <languages>
-            <language tag="en-GB">admin/language/en-GB/com_reservation.ini</language>
-            <language tag="en-GB">admin/language/en-GB/com_reservation.sys.ini</language>
-            <language tag="cs-CZ">admin/language/cs-CZ/com_reservation.ini</language>
-            <language tag="cs-CZ">admin/language/cs-CZ/com_reservation.sys.ini</language>
+            <language tag="cs-CZ">language/cs-CZ/com_zkusebny.ini</language>
         </languages>
     </administration>
 
+    <!-- API: api/components/com_zkusebny -->
+    <api>
+        <files folder="api">
+            <folder>src</folder>
+        </files>
+    </api>
+
     <install>
         <sql>
-            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+            <file driver="mysql" charset="utf8">sql/mysql/install.mysql.utf8.sql</file>
         </sql>
     </install>
 
     <uninstall>
         <sql>
-            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+            <file driver="mysql" charset="utf8">sql/mysql/uninstall.mysql.utf8.sql</file>
         </sql>
     </uninstall>
 
     <update>
         <schemas>
-            <schemapath type="mysql">sql/updates</schemapath>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
         </schemas>
     </update>
 </extension>
