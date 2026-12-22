@@ -136,6 +136,17 @@ Dveře odemykejte jen při `"allow": true`. Ostatní hodnoty `reason`:
 
 Neplatný nebo chybějící klíč čtečky vrací HTTP 401.
 
+## Aktualizace
+
+Od verze 6.1.1 nabízí Joomla nové verze sama v **Systém → Aktualizace**. Aktualizační server je soubor [`updates.xml`](updates.xml) ve větvi `main`. Odkazuje na balíček v GitHub release a obsahuje jeho kontrolní součet SHA-256.
+
+Vydání nové verze:
+
+1. Zvyšte `<version>` v `zkusebny.xml`, `package/pkg_zkusebny.xml` a `plugins/webservices/zkusebny/zkusebny.xml`. Případné změny databáze přidejte do `administrator/sql/updates/mysql/<verze>.sql`.
+2. Spusťte `./build.sh release`. Sestaví balíček a přepíše `updates.xml` (verze, odkaz, SHA-256).
+3. Commitněte změny včetně `updates.xml` a mergněte je do `main`.
+4. Vytvořte GitHub release s tagem `v<verze>` a přiložte **přesně ten** `dist/pkg_zkusebny.zip`. Při novém sestavení se změní kontrolní součet.
+
 ## Vývoj
 
 ```

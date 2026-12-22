@@ -8,11 +8,14 @@
     <creationDate>2026-12</creationDate>
     <copyright>(C) 2025 Arpád Horák</copyright>
     <license>GPL-3.0-or-later</license>
-    <version>6.1.0</version>
+    <version>6.1.1</version>
     <description>Zkušebny – rezervace, ovládání osvětlení a REST API</description>
     <scriptfile>script.php</scriptfile>
     <files>
         <file type="component" id="com_zkusebny">com_zkusebny.zip</file>
         <file type="plugin" id="zkusebny" group="webservices">plg_webservices_zkusebny.zip</file>
     </files>
+    <updateservers>
+        <server type="extension" name="Zkušebny – aktualizace z GitHubu">https://raw.githubusercontent.com/Arpad70/com_zkusebny/main/updates.xml</server>
+    </updateservers>
 </extension>
