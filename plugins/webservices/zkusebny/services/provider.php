@@ -2,6 +2,7 @@
 
 /**
  * @package     plg_webservices_zkusebny
+ * @author      Arpád Horák
  * @license     GPL-3.0-or-later
  */
 

@@ -5,6 +5,7 @@
  * Doporučené spouštění každých 5 minut nebo častěji.
  *
  * @package     com_zkusebny
+ * @author      Arpád Horák
  * @license     GPL-3.0-or-later
  */
 

@@ -10,6 +10,7 @@
  *   * * * * * php /cesta/k/joomle/components/com_zkusebny/cron/cron.php
  *
  * @package     com_zkusebny
+ * @author      Arpád Horák
  * @license     GPL-3.0-or-later
  */
 

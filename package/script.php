@@ -4,6 +4,7 @@
  * Instalační skript balíčku: po instalaci zapne webservices plugin.
  *
  * @package     pkg_zkusebny
+ * @author      Arpád Horák
  * @license     GPL-3.0-or-later
  */
 
