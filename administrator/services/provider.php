@@ -1,4 +1,12 @@
 <?php
+
+/**
+ * @package     com_zkusebny
+ * @author      Arpád Horák <info@arpad-horak.cz>
+ * @link        https://arpad-horak.cz
+ * @license     GPL-3.0-or-later
+ */
+
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Extension\ComponentInterface;

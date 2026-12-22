@@ -4,7 +4,9 @@
  * Instalační skript balíčku: po instalaci zapne webservices plugin.
  *
  * @package     pkg_zkusebny
- * @license     GPL-2.0-or-later
+ * @author      Arpád Horák <info@arpad-horak.cz>
+ * @link        https://arpad-horak.cz
+ * @license     GPL-3.0-or-later
  */
 
 \defined('_JEXEC') or die;
