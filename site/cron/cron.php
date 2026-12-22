@@ -8,6 +8,7 @@
  * Pokud zařízení neodpoví, rezervace zůstane aktivní a zkusí se to při dalším běhu.
  *
  * @package     com_zkusebny
+ * @author      Arpád Horák
  * @license     GPL-3.0-or-later
  */
 
