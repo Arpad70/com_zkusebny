@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="webservices" method="upgrade">
+    <name>plg_webservices_zkusebny</name>
+    <author>Arpád Horák</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2025 Arpád Horák</copyright>
+    <license>GPL-2.0-or-later</license>
+    <version>6.0.1</version>
+    <description>PLG_WEBSERVICES_ZKUSEBNY_XML_DESCRIPTION</description>
+    <namespace path="src">Zkusebny\Plugin\WebServices\Zkusebny</namespace>
+    <files>
+        <folder plugin="zkusebny">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages>
+        <language tag="cs-CZ">language/cs-CZ/plg_webservices_zkusebny.ini</language>
+        <language tag="cs-CZ">language/cs-CZ/plg_webservices_zkusebny.sys.ini</language>
+    </languages>
+</extension>

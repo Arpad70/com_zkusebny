@@ -1,25 +1,60 @@
 <?php
+
+/**
+ * @package     com_zkusebny
+ * @license     GPL-2.0-or-later
+ */
+
 namespace Zkusebny\Component\Zkusebny\Administrator\View\Reservations;
 
+\defined('_JEXEC') or die;
+
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
-use Joomla\CMS\Language\Text;
 
 class HtmlView extends BaseHtmlView
 {
+    public $items = [];
+
+    public $pagination;
+
+    public $state;
+
     public function display($tpl = null)
     {
-        $this->items = $this->get('Items');
-        $this->pagination = $this->get('Pagination');
-        $this->state = $this->get('State');
+        $model            = $this->getModel();
+        $this->items      = $model->getItems();
+        $this->pagination = $model->getPagination();
+        $this->state      = $model->getState();
 
         $this->addToolbar();
+
         parent::display($tpl);
     }
 
-    protected function addToolbar()
+    protected function addToolbar(): void
     {
+        $user = Factory::getApplication()->getIdentity();
+
         ToolbarHelper::title(Text::_('COM_ZKUSEBNY_RESERVATIONS_TITLE'), 'calendar');
-        ToolbarHelper::deleteList('JGLOBAL_CONFIRM_DELETE', 'reservations.delete');
+
+        if ($user->authorise('core.create', 'com_zkusebny')) {
+            ToolbarHelper::addNew('reservation.add');
+        }
+
+        if ($user->authorise('core.edit', 'com_zkusebny')) {
+            ToolbarHelper::editList('reservation.edit');
+        }
+
+        if ($user->authorise('core.delete', 'com_zkusebny')) {
+            ToolbarHelper::deleteList('COM_ZKUSEBNY_CONFIRM_DELETE', 'reservations.delete');
+        }
+
+        if ($user->authorise('core.admin', 'com_zkusebny')) {
+            ToolbarHelper::link('index.php?option=com_zkusebny&view=settings', 'COM_ZKUSEBNY_SETTINGS_TITLE', 'cog');
+            ToolbarHelper::preferences('com_zkusebny');
+        }
     }
 }

@@ -1,7 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
 <form>
-    <fieldset>
-        <field name="id" type="hidden" />
-        <field name="slot_start" type="calendar" label="COM_ZKUSEBNY_FIELD_SLOT_START" required="true" format="%Y-%m-%d %H:%M" />
-        <field name="paid_hours" type="integer" label="COM_ZKUSEBNY_FIELD_PAID_HOURS" default="1" min="1" max="8" />
+    <!--
+        Jen pole, která smí vyplnit uživatel. user_id, časy odemčení/konce, stav
+        a příznaky notifikací nastavuje výhradně server (model a tabulka).
+    -->
+    <fieldset name="details" label="COM_ZKUSEBNY_FIELDSET_RESERVATION_DETAILS">
+        <field name="slot_start"
+               type="calendar"
+               label="COM_ZKUSEBNY_FIELD_SLOT_START"
+               description="COM_ZKUSEBNY_FIELD_SLOT_START_DESC"
+               required="true"
+               format="%Y-%m-%d %H:%M"
+               filter="user_utc"
+               showtime="true"
+               timeformat="24"
+               class="input-large" />
+
+        <field name="paid_hours"
+               type="integer"
+               label="COM_ZKUSEBNY_FIELD_PAID_HOURS"
+               description="COM_ZKUSEBNY_FIELD_PAID_HOURS_DESC"
+               default="1"
+               first="1"
+               last="8"
+               step="1"
+               required="true"
+               class="input-mini" />
+
+        <field name="notes"
+               type="textarea"
+               label="COM_ZKUSEBNY_FIELD_NOTES"
+               description="COM_ZKUSEBNY_FIELD_NOTES_DESC"
+               rows="3"
+               cols="40"
+               maxlength="500"
+               filter="string"
+               class="input-large" />
     </fieldset>
 </form>
