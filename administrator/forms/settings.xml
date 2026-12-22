@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fieldset name="room" label="COM_ZKUSEBNY_SETTINGS_ROOM" description="COM_ZKUSEBNY_SETTINGS_DEFAULTS_DESC">
+        <field name="packup_minutes"
+               type="number"
+               label="COM_ZKUSEBNY_SETTINGS_PACKUP_MINUTES"
+               description="COM_ZKUSEBNY_SETTINGS_PACKUP_MINUTES_DESC"
+               min="0" max="240" step="1" default="15"
+               required="true" filter="integer" />
+    </fieldset>
+
+    <fieldset name="payment" label="COM_ZKUSEBNY_SETTINGS_PAYMENT">
+        <field name="price_per_hour" type="number" label="COM_ZKUSEBNY_SETTINGS_PRICE_PER_HOUR" description="COM_ZKUSEBNY_SETTINGS_PRICE_PER_HOUR_DESC" min="0" step="0.01" default="0" required="true" filter="float" />
+        <field name="payment_timeout_minutes" type="number" label="COM_ZKUSEBNY_SETTINGS_PAYMENT_TIMEOUT" description="COM_ZKUSEBNY_SETTINGS_PAYMENT_TIMEOUT_DESC" min="5" max="1440" step="1" default="30" required="true" filter="integer" />
+        <field name="comgate_merchant" type="text" label="COM_ZKUSEBNY_SETTINGS_COMGATE_MERCHANT" description="COM_ZKUSEBNY_SETTINGS_COMGATE_DESC" filter="string" />
+        <field name="comgate_secret" type="password" label="COM_ZKUSEBNY_SETTINGS_COMGATE_SECRET" description="COM_ZKUSEBNY_SETTINGS_SECRET_KEEP" autocomplete="new-password" filter="raw" />
+        <field name="comgate_test" type="radio" layout="joomla.form.field.radio.switcher" label="COM_ZKUSEBNY_SETTINGS_COMGATE_TEST" description="COM_ZKUSEBNY_SETTINGS_COMGATE_TEST_DESC" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="access" label="COM_ZKUSEBNY_SETTINGS_ACCESS">
+        <field name="access_before_minutes" type="number" label="COM_ZKUSEBNY_SETTINGS_ACCESS_BEFORE" description="COM_ZKUSEBNY_SETTINGS_ACCESS_BEFORE_DESC" min="0" max="120" step="1" default="10" required="true" filter="integer" />
+    </fieldset>
+
+    <fieldset name="sms" label="COM_ZKUSEBNY_SETTINGS_SMS">
+        <field name="sms_enabled" type="radio" layout="joomla.form.field.radio.switcher" label="COM_ZKUSEBNY_SETTINGS_SMS_ENABLED" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="topsms_client_id" type="text" label="COM_ZKUSEBNY_SETTINGS_TOPSMS_CLIENT_ID" description="COM_ZKUSEBNY_SETTINGS_TOPSMS_DESC" filter="string" showon="sms_enabled:1" />
+        <field name="topsms_secret" type="password" label="COM_ZKUSEBNY_SETTINGS_TOPSMS_SECRET" description="COM_ZKUSEBNY_SETTINGS_SECRET_KEEP" autocomplete="new-password" filter="raw" showon="sms_enabled:1" />
+        <field name="topsms_sender" type="text" label="COM_ZKUSEBNY_SETTINGS_TOPSMS_SENDER" description="COM_ZKUSEBNY_SETTINGS_TOPSMS_SENDER_DESC" maxlength="11" filter="string" showon="sms_enabled:1" />
+        <field name="admin_phone" type="tel" label="COM_ZKUSEBNY_SETTINGS_ADMIN_PHONE" description="COM_ZKUSEBNY_SETTINGS_ADMIN_PHONE_DESC" filter="string" showon="sms_enabled:1" />
+    </fieldset>
+
+    <fieldset name="push" label="COM_ZKUSEBNY_SETTINGS_PUSH">
+        <field name="push_enabled" type="radio" layout="joomla.form.field.radio.switcher" label="COM_ZKUSEBNY_SETTINGS_PUSH_ENABLED" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="onesignal_app_id" type="text" label="COM_ZKUSEBNY_SETTINGS_ONESIGNAL_APP_ID" filter="string" showon="push_enabled:1" />
+        <field name="onesignal_api_key" type="password" label="COM_ZKUSEBNY_SETTINGS_ONESIGNAL_API_KEY" description="COM_ZKUSEBNY_SETTINGS_SECRET_KEEP" autocomplete="new-password" filter="raw" showon="push_enabled:1" />
+    </fieldset>
+</form>

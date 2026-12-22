@@ -1,20 +1,31 @@
 <?php
+
+/**
+ * @package     com_zkusebny
+ * @license     GPL-2.0-or-later
+ */
+
 namespace Zkusebny\Component\Zkusebny\Site\View\Myreservations;
 
-use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+\defined('_JEXEC') or die;
+
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 
 class HtmlView extends BaseHtmlView
 {
+    public $items = [];
+
     public function display($tpl = null)
     {
-        $user = Factory::getUser();
+        $user = Factory::getApplication()->getIdentity();
+
         if ($user->guest) {
-            throw new \Exception('Přihlaste se prosím.');
+            throw new \Exception(Text::_('COM_ZKUSEBNY_NOT_LOGGED_IN'), 403);
         }
 
-        $model = $this->getModel('Myreservations');
-        $this->items = $model->getUserReservations($user->id);
+        $this->items = $this->getModel()->getUserReservations((int) $user->id);
 
         parent::display($tpl);
     }

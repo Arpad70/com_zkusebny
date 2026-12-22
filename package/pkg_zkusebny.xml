@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+    <name>pkg_zkusebny</name>
+    <packagename>zkusebny</packagename>
+    <author>Arpád Horák</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2025 Arpád Horák</copyright>
+    <license>GPL-2.0-or-later</license>
+    <version>6.1.0</version>
+    <description>Zkušebny – rezervace, ovládání osvětlení a REST API</description>
+    <scriptfile>script.php</scriptfile>
+    <files>
+        <file type="component" id="com_zkusebny">com_zkusebny.zip</file>
+        <file type="plugin" id="zkusebny" group="webservices">plg_webservices_zkusebny.zip</file>
+    </files>
+</extension>
