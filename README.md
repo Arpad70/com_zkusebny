@@ -142,10 +142,24 @@ Od verze 6.1.1 nabízí Joomla nové verze sama v **Systém → Aktualizace**. A
 
 Vydání nové verze:
 
-1. Zvyšte `<version>` v `zkusebny.xml`, `package/pkg_zkusebny.xml` a `plugins/webservices/zkusebny/zkusebny.xml`. Případné změny databáze přidejte do `administrator/sql/updates/mysql/<verze>.sql`.
-2. Spusťte `./build.sh release`. Sestaví balíček a přepíše `updates.xml` (verze, odkaz, SHA-256).
-3. Commitněte změny včetně `updates.xml` a mergněte je do `main`.
-4. Vytvořte GitHub release s tagem `v<verze>` a přiložte **přesně ten** `dist/pkg_zkusebny.zip`. Při novém sestavení se změní kontrolní součet.
+1. Zvyšte `<version>` v `zkusebny.xml`, `package/pkg_zkusebny.xml` a `plugins/webservices/zkusebny/zkusebny.xml`. Případné změny databáze přidejte do `administrator/sql/updates/mysql/<verze>.sql`. Změny mergněte do `main`.
+2. Na `main` vytvořte a pushněte tag:
+
+   ```bash
+   git tag v6.1.2
+   git push origin v6.1.2
+   ```
+
+GitHub Action [`release.yml`](.github/workflows/release.yml) pak:
+- ověří, že verze v tagu odpovídá manifestům a že tag je na `main`,
+- zkontroluje syntaxi PHP a XML,
+- sestaví balíček,
+- vytvoří release s přiloženým balíčkem a seznamem změn,
+- zapíše nový `updates.xml` do `main`.
+
+Když kontrola selže, release se nevytvoří. Chybný tag pak smažte (`git push origin :v6.1.2`), opravte chybu a tag vytvořte znovu.
+
+Ručně jde balíček s `updates.xml` sestavit přes `./build.sh release`.
 
 ## Vývoj
 
