@@ -2,6 +2,8 @@
 <extension type="plugin" group="webservices" method="upgrade">
     <name>plg_webservices_zkusebny</name>
     <author>Arpád Horák</author>
+    <authorEmail>info@arpad-horak.cz</authorEmail>
+    <authorUrl>https://arpad-horak.cz</authorUrl>
     <creationDate>2026-12</creationDate>
     <copyright>(C) 2025 Arpád Horák</copyright>
     <license>GPL-3.0-or-later</license>

@@ -2,6 +2,8 @@
 <extension type="component" method="upgrade">
     <name>com_zkusebny</name>
     <author>Arpád Horák</author>
+    <authorEmail>info@arpad-horak.cz</authorEmail>
+    <authorUrl>https://arpad-horak.cz</authorUrl>
     <creationDate>2025-11-11</creationDate>
     <copyright>(C) 2025 Arpád Horák</copyright>
     <license>GPL-3.0-or-later</license>
