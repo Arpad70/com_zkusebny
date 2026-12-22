@@ -309,45 +309,52 @@ abstract class ZkusebnyHelper
         self::sendPush((int) $user->id, $message, $subject);
     }
 
-    /** Notifikace po vytvoření rezervace (web i API). */
+    /** Notifikace po vytvoření rezervace (web, API i administrace). */
     public static function reservationCreated(object $reservation): void
     {
         $user  = self::user((int) $reservation->user_id);
+        $room  = RoomHelper::get((int) $reservation->room_id);
+        $label = RoomHelper::label($room);
+        $title = $room ? $room->title : '?';
         $hours = (int) $reservation->paid_hours;
 
         self::sendUserMail(
             $user,
             Text::_('COM_ZKUSEBNY_EMAIL_NEW_SUBJECT'),
-            \sprintf(Text::_('COM_ZKUSEBNY_EMAIL_NEW_BODY'), $user->name, self::formatDate($reservation->slot_start, $user), $hours)
+            \sprintf(Text::_('COM_ZKUSEBNY_EMAIL_NEW_BODY'), $user->name, $label, self::formatDate($reservation->slot_start, $user), $hours)
         );
 
         self::sendMail(
             self::adminEmail(),
             Text::_('COM_ZKUSEBNY_EMAIL_ADMIN_SUBJECT'),
-            \sprintf(Text::_('COM_ZKUSEBNY_EMAIL_ADMIN_BODY'), self::formatDate($reservation->slot_start), $hours)
+            \sprintf(Text::_('COM_ZKUSEBNY_EMAIL_ADMIN_BODY'), $label, self::formatDate($reservation->slot_start), $hours)
         );
 
-        self::sendUserSms($user, Text::sprintf('COM_ZKUSEBNY_SMS_NEW', self::formatDate($reservation->slot_start, $user)), 'zk-new-' . (int) $reservation->id);
-        self::sendAdminSms(Text::sprintf('COM_ZKUSEBNY_SMS_ADMIN_NEW', self::formatDate($reservation->slot_start)));
+        self::sendUserSms($user, Text::sprintf('COM_ZKUSEBNY_SMS_NEW', $title, self::formatDate($reservation->slot_start, $user)), 'zk-new-' . (int) $reservation->id);
+        self::sendAdminSms(Text::sprintf('COM_ZKUSEBNY_SMS_ADMIN_NEW', $title, self::formatDate($reservation->slot_start)));
     }
 
     /** Notifikace po zrušení rezervace (web, API i administrace). */
     public static function reservationCancelled(object $reservation): void
     {
-        $user = self::user((int) $reservation->user_id);
+        $user  = self::user((int) $reservation->user_id);
+        $room  = RoomHelper::get((int) $reservation->room_id);
+        $label = RoomHelper::label($room);
 
         self::sendUserMail(
             $user,
             Text::_('COM_ZKUSEBNY_EMAIL_CANCEL_SUBJECT'),
-            \sprintf(Text::_('COM_ZKUSEBNY_EMAIL_CANCEL_BODY'), $user->name, self::formatDate($reservation->slot_start, $user))
+            \sprintf(Text::_('COM_ZKUSEBNY_EMAIL_CANCEL_BODY'), $user->name, $label, self::formatDate($reservation->slot_start, $user))
         );
 
-        self::sendMail(
-            self::adminEmail(),
-            Text::_('COM_ZKUSEBNY_EMAIL_ADMIN_CANCEL_SUBJECT'),
-            \sprintf(Text::_('COM_ZKUSEBNY_EMAIL_ADMIN_CANCEL_BODY'), $user->name, self::formatDate($reservation->slot_start))
-        );
+        $adminBody = \sprintf(Text::_('COM_ZKUSEBNY_EMAIL_ADMIN_CANCEL_BODY'), $user->name, $label, self::formatDate($reservation->slot_start));
 
-        self::sendPush((int) $user->id, Text::sprintf('COM_ZKUSEBNY_PUSH_CANCELLED', self::formatDate($reservation->slot_start, $user)));
+        if ((int) ($reservation->payment_status ?? 0) === 1 && (float) ($reservation->price ?? 0) > 0) {
+            $adminBody .= "\n\n" . Text::sprintf('COM_ZKUSEBNY_EMAIL_ADMIN_CANCEL_REFUND', number_format((float) $reservation->price, 2, ',', ' '), (string) ($reservation->payment_trans_id ?? '-'));
+        }
+
+        self::sendMail(self::adminEmail(), Text::_('COM_ZKUSEBNY_EMAIL_ADMIN_CANCEL_SUBJECT'), $adminBody);
+
+        self::sendPush((int) $user->id, Text::sprintf('COM_ZKUSEBNY_PUSH_CANCELLED', $room ? $room->title : '?', self::formatDate($reservation->slot_start, $user)));
     }
 }

@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<form>
+<form addfieldprefix="Zkusebny\Component\Zkusebny\Administrator\Field">
     <!--
         Jen pole, která smí vyplnit uživatel. user_id, časy odemčení/konce, stav
         a příznaky notifikací nastavuje výhradně server (model a tabulka).
     -->
     <fieldset name="details" label="COM_ZKUSEBNY_FIELDSET_RESERVATION_DETAILS">
+        <field name="room_id"
+               type="room"
+               bookable="true"
+               label="COM_ZKUSEBNY_FIELD_ROOM"
+               required="true"
+               filter="integer">
+            <option value="">COM_ZKUSEBNY_SELECT_ROOM</option>
+        </field>
+
         <field name="slot_start"
                type="calendar"
                label="COM_ZKUSEBNY_FIELD_SLOT_START"

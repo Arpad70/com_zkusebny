@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+    <layout title="COM_ZKUSEBNY_MENU_RESERVATION">
+        <message>COM_ZKUSEBNY_MENU_RESERVATION_DESC</message>
+    </layout>
+    <fields name="params">
+        <fieldset name="basic" label="COM_ZKUSEBNY_FIELDSET_RESERVATION_DETAILS" addfieldprefix="Zkusebny\Component\Zkusebny\Administrator\Field">
+            <field name="room_id" type="room" bookable="true" label="COM_ZKUSEBNY_MENU_PRESELECT_ROOM" default="">
+                <option value="">COM_ZKUSEBNY_MENU_NO_PRESELECT</option>
+            </field>
+        </fieldset>
+    </fields>
+</metadata>

@@ -1,0 +1,25 @@
+<?php
+
+/**
+ * @package     com_zkusebny
+ * @license     GPL-2.0-or-later
+ */
+
+namespace Zkusebny\Component\Zkusebny\Administrator\Controller;
+
+\defined('_JEXEC') or die;
+
+use Joomla\CMS\MVC\Controller\FormController;
+
+class RoomController extends FormController
+{
+    protected function allowAdd($data = [])
+    {
+        return $this->app->getIdentity()->authorise('core.admin', 'com_zkusebny');
+    }
+
+    protected function allowEdit($data = [], $key = 'id')
+    {
+        return $this->app->getIdentity()->authorise('core.admin', 'com_zkusebny');
+    }
+}

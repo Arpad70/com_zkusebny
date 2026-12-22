@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<form>
+<form addfieldprefix="Zkusebny\Component\Zkusebny\Administrator\Field">
     <fieldset name="details" label="COM_ZKUSEBNY_FIELDSET_RESERVATION_DETAILS">
         <field name="id" type="hidden" default="0" readonly="true" />
 
@@ -8,6 +8,14 @@
                label="COM_ZKUSEBNY_FIELD_USER"
                required="true"
                validate="UserId" />
+
+        <field name="room_id"
+               type="room"
+               label="COM_ZKUSEBNY_FIELD_ROOM"
+               required="true"
+               filter="integer">
+            <option value="">COM_ZKUSEBNY_SELECT_ROOM</option>
+        </field>
 
         <field name="slot_start"
                type="calendar"
@@ -38,6 +46,16 @@
             <option value="-1">COM_ZKUSEBNY_CANCELED</option>
         </field>
 
+        <field name="payment_status"
+               type="list"
+               label="COM_ZKUSEBNY_FIELD_PAYMENT"
+               description="COM_ZKUSEBNY_FIELD_PAYMENT_DESC"
+               default="0"
+               filter="integer">
+            <option value="0">COM_ZKUSEBNY_PAYMENT_STATUS_UNPAID</option>
+            <option value="1">COM_ZKUSEBNY_PAYMENT_STATUS_PAID</option>
+        </field>
+
         <field name="cancellation_reason"
                type="text"
                label="COM_ZKUSEBNY_FIELD_CANCELLATION_REASON"
@@ -55,6 +73,10 @@
     <fieldset name="computed" label="COM_ZKUSEBNY_FIELDSET_COMPUTED">
         <field name="slot_end" type="calendar" label="COM_ZKUSEBNY_FIELD_SLOT_END" format="%Y-%m-%d %H:%M" filter="unset" readonly="true" showtime="true" />
         <field name="real_end" type="calendar" label="COM_ZKUSEBNY_FIELD_REAL_END" format="%Y-%m-%d %H:%M" filter="unset" readonly="true" showtime="true" />
+        <field name="price" type="text" label="COM_ZKUSEBNY_FIELD_PRICE" filter="unset" readonly="true" />
+        <field name="paid_at" type="calendar" label="COM_ZKUSEBNY_FIELD_PAID_AT" format="%Y-%m-%d %H:%M" filter="unset" readonly="true" showtime="true" />
+        <field name="payment_trans_id" type="text" label="COM_ZKUSEBNY_FIELD_TRANS_ID" filter="unset" readonly="true" />
+        <field name="unlocked_at" type="calendar" label="COM_ZKUSEBNY_FIELD_UNLOCKED_AT" format="%Y-%m-%d %H:%M" filter="unset" readonly="true" showtime="true" />
         <field name="canceled_at" type="calendar" label="COM_ZKUSEBNY_FIELD_CANCELED_AT" format="%Y-%m-%d %H:%M" filter="unset" readonly="true" showtime="true" />
     </fieldset>
 </form>

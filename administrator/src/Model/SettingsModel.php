@@ -19,7 +19,7 @@ use Zkusebny\Component\Zkusebny\Administrator\Helper\ZkusebnyHelper;
 class SettingsModel extends FormModel
 {
     /** Tajné hodnoty se do formuláře neposílají; prázdné pole při uložení = ponechat původní. */
-    private const SECRETS = ['topsms_secret', 'onesignal_api_key'];
+    private const SECRETS = ['topsms_secret', 'onesignal_api_key', 'comgate_secret'];
 
     public function getForm($data = [], $loadData = true)
     {
@@ -66,6 +66,7 @@ class SettingsModel extends FormModel
                 }
 
                 $value = trim((string) $data[$key]);
+
 
                 if (\in_array($key, self::SECRETS, true) && $value === '') {
                     continue;

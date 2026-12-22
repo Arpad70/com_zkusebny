@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Zkusebny\Component\Zkusebny\Administrator\Field">
+    <fieldset name="details">
+        <field name="id" type="hidden" default="0" filter="integer" />
+        <field name="location_id" type="location" label="COM_ZKUSEBNY_FIELD_LOCATION" required="true" filter="integer">
+            <option value="">COM_ZKUSEBNY_SELECT_LOCATION</option>
+        </field>
+        <field name="title" type="text" label="COM_ZKUSEBNY_FIELD_TITLE" required="true" maxlength="255" filter="string" />
+        <field name="description" type="textarea" label="COM_ZKUSEBNY_FIELD_DESCRIPTION" rows="4" filter="string" />
+        <field name="published" type="radio" layout="joomla.form.field.radio.switcher" label="JPUBLISHED" description="COM_ZKUSEBNY_FIELD_ROOM_PUBLISHED_DESC" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="ordering" type="number" label="JFIELD_ORDERING_LABEL" filter="integer" />
+    </fieldset>
+
+    <fieldset name="operation" label="COM_ZKUSEBNY_FIELDSET_OPERATION">
+        <field name="price_per_hour" type="text" inputmode="decimal" label="COM_ZKUSEBNY_SETTINGS_PRICE_PER_HOUR" description="COM_ZKUSEBNY_FIELD_ROOM_PRICE_DESC" filter="string" />
+        <field name="packup_minutes" type="number" min="0" max="240" step="1" label="COM_ZKUSEBNY_SETTINGS_PACKUP_MINUTES" description="COM_ZKUSEBNY_FIELD_ROOM_PACKUP_DESC" filter="string" />
+        <field name="shelly_ip" type="text" label="COM_ZKUSEBNY_SETTINGS_SHELLY_IP" description="COM_ZKUSEBNY_FIELD_ROOM_SHELLY_DESC" validate="regex" regex="^([A-Za-z0-9.\-]+(:[0-9]{1,5})?)?$" filter="string" />
+        <field name="reader_key" type="text" label="COM_ZKUSEBNY_SETTINGS_READER_KEY" description="COM_ZKUSEBNY_FIELD_ROOM_READER_KEY_DESC" autocomplete="off" maxlength="64" filter="string" />
+    </fieldset>
+</form>

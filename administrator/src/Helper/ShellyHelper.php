@@ -13,7 +13,7 @@ use Joomla\CMS\Http\HttpFactory;
 use Joomla\CMS\Log\Log;
 
 /**
- * Ovládání relé Shelly.
+ * Ovládání relé Shelly – každá zkušebna má vlastní zařízení.
  */
 abstract class ShellyHelper
 {
@@ -21,17 +21,22 @@ abstract class ShellyHelper
      * Ukončení rezervace: vypne relé a znovu ho zapne s časovačem na balicí čas
      * (packup_minutes), po kterém se relé samo vypne.
      *
-     * @return bool  true, pokud zařízení oba příkazy přijalo
+     * @param   object|null  $room  zkušebna (RoomHelper::get)
+     *
+     * @return bool  true, pokud zařízení oba příkazy přijalo (nebo zkušebna relé nemá)
      */
-    public static function endSession(): bool
+    public static function endSession(?object $room): bool
     {
-        $ip     = ZkusebnyHelper::config('shelly_ip');
-        $packup = max(0, (int) ZkusebnyHelper::config('packup_minutes', '15'));
-
-        if ($ip === '') {
-            Log::add('com_zkusebny: shelly_ip není nastavena', Log::ERROR, 'com_zkusebny');
-
+        if (!$room) {
             return false;
+        }
+
+        $ip     = trim((string) $room->shelly_ip);
+        $packup = RoomHelper::packupMinutes($room);
+
+        // Zkušebna bez relé – není co přepínat.
+        if ($ip === '') {
+            return true;
         }
 
         if (!self::call($ip, 'turn=off')) {

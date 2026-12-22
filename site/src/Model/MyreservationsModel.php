@@ -18,11 +18,20 @@ class MyreservationsModel extends BaseDatabaseModel
     {
         $db    = $this->getDatabase();
         $query = $db->getQuery(true)
-            ->select('*')
-            ->from($db->quoteName('#__zkusebny_reservations'))
-            ->where($db->quoteName('user_id') . ' = :uid')
+            ->select([
+                'a.*',
+                $db->quoteName('r.title', 'room_title'),
+                $db->quoteName('l.title', 'location_title'),
+                $db->quoteName('l.street'),
+                $db->quoteName('l.city'),
+                $db->quoteName('l.zip'),
+            ])
+            ->from($db->quoteName('#__zkusebny_reservations', 'a'))
+            ->join('LEFT', $db->quoteName('#__zkusebny_rooms', 'r'), $db->quoteName('r.id') . ' = ' . $db->quoteName('a.room_id'))
+            ->join('LEFT', $db->quoteName('#__zkusebny_locations', 'l'), $db->quoteName('l.id') . ' = ' . $db->quoteName('r.location_id'))
+            ->where($db->quoteName('a.user_id') . ' = :uid')
             ->bind(':uid', $userId, ParameterType::INTEGER)
-            ->order($db->quoteName('slot_start') . ' DESC');
+            ->order($db->quoteName('a.slot_start') . ' DESC');
 
         return $db->setQuery($query)->loadObjectList() ?: [];
     }

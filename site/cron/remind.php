@@ -12,6 +12,7 @@ require __DIR__ . '/bootstrap.php';
 
 use Joomla\CMS\Language\Text;
 use Joomla\Database\ParameterType;
+use Zkusebny\Component\Zkusebny\Administrator\Helper\RoomHelper;
 use Zkusebny\Component\Zkusebny\Administrator\Helper\ZkusebnyHelper as H;
 
 $db     = H::db();
@@ -23,6 +24,7 @@ $query = $db->getQuery(true)
     ->select('*')
     ->from($db->quoteName('#__zkusebny_reservations'))
     ->where($db->quoteName('state') . ' = :state')
+    ->where($db->quoteName('payment_status') . ' = 1')
     ->where($db->quoteName('reminded') . ' = 0')
     ->where($db->quoteName('slot_start') . ' > :now')
     ->where($db->quoteName('slot_start') . ' <= :remind')
@@ -46,12 +48,14 @@ foreach ($db->setQuery($query)->loadObjectList() as $r) {
 
     $user  = H::user((int) $r->user_id);
     $start = H::formatDate($r->slot_start, $user);
+    $room  = RoomHelper::get((int) $r->room_id);
+    $title = $room ? $room->title : '?';
 
     H::sendUserMail(
         $user,
         Text::_('COM_ZKUSEBNY_EMAIL_REMIND_SUBJECT'),
-        sprintf(Text::_('COM_ZKUSEBNY_EMAIL_REMIND_BODY'), $user->name, $start)
+        sprintf(Text::_('COM_ZKUSEBNY_EMAIL_REMIND_BODY'), $user->name, RoomHelper::label($room), $start)
     );
-    H::sendPush((int) $user->id, Text::_('COM_ZKUSEBNY_PUSH_REMIND'), Text::_('COM_ZKUSEBNY_EMAIL_REMIND_SUBJECT'));
-    H::sendUserSms($user, Text::sprintf('COM_ZKUSEBNY_SMS_REMIND', $start), 'zk-remind-' . $id);
+    H::sendPush((int) $user->id, Text::sprintf('COM_ZKUSEBNY_PUSH_REMIND', $title), Text::_('COM_ZKUSEBNY_EMAIL_REMIND_SUBJECT'));
+    H::sendUserSms($user, Text::sprintf('COM_ZKUSEBNY_SMS_REMIND', $title, $start), 'zk-remind-' . $id);
 }
