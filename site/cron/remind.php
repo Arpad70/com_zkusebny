@@ -5,7 +5,7 @@
  * Doporučené spouštění každých 5 minut nebo častěji.
  *
  * @package     com_zkusebny
- * @license     GPL-2.0-or-later
+ * @license     GPL-3.0-or-later
  */
 
 require __DIR__ . '/bootstrap.php';

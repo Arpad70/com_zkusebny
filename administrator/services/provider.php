@@ -1,4 +1,10 @@
 <?php
+
+/**
+ * @package     com_zkusebny
+ * @license     GPL-3.0-or-later
+ */
+
 defined('_JEXEC') or die;
 
 use Joomla\CMS\Extension\ComponentInterface;
