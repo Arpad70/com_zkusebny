@@ -5,7 +5,8 @@
  * Doporučené spouštění každou minutu; opakované nebo zpožděné běhy neposílají duplicity.
  *
  * @package     com_zkusebny
- * @author      Arpád Horák
+ * @author      Arpád Horák <info@arpad-horak.cz>
+ * @link        https://arpad-horak.cz
  * @license     GPL-3.0-or-later
  */
 

@@ -149,6 +149,10 @@ language/cs-CZ/  čeština
 
 Všechny časy se ukládají v UTC a zobrazují v časovém pásmu uživatele nebo webu.
 
+## Autor
+
+Arpád Horák – [info@arpad-horak.cz](mailto:info@arpad-horak.cz), [arpad-horak.cz](https://arpad-horak.cz)
+
 ## Licence
 
 GNU General Public License verze 3 nebo novější (GPL-3.0-or-later), viz [LICENSE](LICENSE).
