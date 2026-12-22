@@ -1,54 +1,113 @@
 <?php
-/**  
- * @package     Joomla.Administrator  
- * @subpackage  com_reservation  
- *  
- * @copyright   (C) 2025 Open Source Matters, Inc.  
- * @license     GNU General Public License version 2 or later  
+
+/**
+ * @package     com_zkusebny
+ * @license     GPL-2.0-or-later
  */
 
-namespace Reservation\Component\Reservation\Administrator\Controller;
+namespace Zkusebny\Component\Zkusebny\Administrator\Controller;
 
+\defined('_JEXEC') or die;
+
+use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Controller\FormController;
+use Joomla\CMS\MVC\Model\BaseDatabaseModel;
+use Joomla\CMS\Router\Route;
+use Zkusebny\Component\Zkusebny\Administrator\Helper\AccessHelper;
+use Zkusebny\Component\Zkusebny\Administrator\Helper\ZkusebnyHelper;
 
 class ReservationController extends FormController
 {
-    protected $text_prefix = 'COM_RESERVATION';
+    protected $text_prefix = 'COM_ZKUSEBNY';
 
+    protected $view_list = 'reservations';
 
-    public function cancel()
+    /** Zrušení rezervace z výpisu (stav Zrušeno, běžící rezervace se hned zamkne). */
+    public function cancelReservation()
     {
-        $this->checkToken();
-        $id = $this->input->getInt('id');
-        $db = Factory::getContainer()->get('DatabaseInterface');
-        $db->setQuery('DELETE FROM #__zkusebny_reservations WHERE id = ' . $db->q($id))->execute();
-        $this->setRedirect(Route::_('index.php?option=com_zkusebny&view=reservations', false), Text::_('COM_ZKUSEBNY_RESERVATION_CANCELLED'));
+        $this->checkToken('get');
+
+        $redirect = Route::_('index.php?option=com_zkusebny&view=reservations', false);
+
+        if (!$this->app->getIdentity()->authorise('core.edit.state', 'com_zkusebny')) {
+            $this->setRedirect($redirect, Text::_('COM_ZKUSEBNY_PERMISSION_DENIED'), 'error');
+
+            return false;
+        }
+
+        /** @var \Zkusebny\Component\Zkusebny\Administrator\Model\ReservationModel $model */
+        $model       = $this->getModel();
+        $reservation = $model->cancel($this->input->getInt('id'), null, true);
+
+        if (!$reservation) {
+            $this->setRedirect($redirect, $model->getError(), 'error');
+
+            return false;
+        }
+
+        ZkusebnyHelper::reservationCancelled($reservation);
+
+        if ($model->getError()) {
+            $this->app->enqueueMessage($model->getError(), 'warning');
+        }
+
+        $this->setRedirect($redirect, Text::_('COM_ZKUSEBNY_RESERVATION_CANCELLED'));
+
+        return true;
     }
 
-    protected function allowEdit($data = array(), $key = 'id')
+    /**
+     * Po uložení: nová aktivní rezervace dostane potvrzení, zaplacená rezervace
+     * (i ručně označená, např. platba v hotovosti) jednou QR kód.
+     */
+    protected function postSaveHook(BaseDatabaseModel $model, $validData = [])
     {
-        $recordId = isset($data[$key]) ? $data[$key] : 0;
-        $user = Factory::getApplication()->getIdentity();
+        $id    = (int) $model->getState($model->getName() . '.id');
+        $table = $model->getTable();
 
-        return $user->authorise('core.edit', 'com_reservation.reservation.' . (int) $recordId);
+        if (!$id || !$table->load($id) || (int) $table->state !== ZkusebnyHelper::STATE_ACTIVE) {
+            return;
+        }
+
+        if (empty($validData['id'])) {
+            ZkusebnyHelper::reservationCreated((object) $table->getProperties());
+        }
+
+        if ((int) $table->payment_status === 1 && AccessHelper::sendAccess($id)) {
+            $this->app->enqueueMessage(Text::_('COM_ZKUSEBNY_ACCESS_SENT'));
+        }
     }
 
-    protected function allowDelete($data = array(), $key = 'id')
+    /** Znovu poslat zákazníkovi e-mail s QR kódem. */
+    public function resendAccess()
     {
-        $recordId = isset($data[$key]) ? $data[$key] : 0;
-        $user = Factory::getApplication()->getIdentity();
+        $this->checkToken('get');
 
-        return $user->authorise('core.delete', 'com_reservation.reservation.' . (int) $recordId);
+        $redirect = Route::_('index.php?option=com_zkusebny&view=reservations', false);
+
+        if (!$this->app->getIdentity()->authorise('core.edit', 'com_zkusebny')) {
+            $this->setRedirect($redirect, Text::_('COM_ZKUSEBNY_PERMISSION_DENIED'), 'error');
+
+            return false;
+        }
+
+        $ok = AccessHelper::sendAccess($this->input->getInt('id'), true);
+        $this->setRedirect($redirect, Text::_($ok ? 'COM_ZKUSEBNY_ACCESS_SENT' : 'COM_ZKUSEBNY_ACCESS_SEND_FAILED'), $ok ? 'message' : 'error');
+
+        return $ok;
     }
 
-    protected function allowCreate($data = array())
+    protected function allowEdit($data = [], $key = 'id')
     {
-        $user = Factory::getApplication()->getIdentity();
-
-        return $user->authorise('core.create', 'com_reservation');
+        return $this->app->getIdentity()->authorise('core.edit', 'com_zkusebny');
     }
 
-    protected function getModel($name = 'Reservation', $prefix = 'ReservationComponent\Reservation\Administrator\Model\\', $config = array('ignore_request' => true))
+    protected function allowAdd($data = [])
+    {
+        return $this->app->getIdentity()->authorise('core.create', 'com_zkusebny');
+    }
+
+    public function getModel($name = 'Reservation', $prefix = 'Administrator', $config = ['ignore_request' => true])
     {
         return parent::getModel($name, $prefix, $config);
     }

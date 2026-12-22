@@ -26,7 +26,6 @@ CREATE TABLE IF NOT EXISTS `#__zkusebny_push` (
   PRIMARY KEY (`user_id`)  
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;  
 
-ALTER TABLE `#__users` ADD `phone` VARCHAR(20) NULL DEFAULT NULL AFTER `email`; 
 ALTER TABLE `#__zkusebny_reservations` ADD `canceled_at` DATETIME NULL DEFAULT NULL AFTER `real_end`;
 ALTER TABLE `#__zkusebny_reservations` ADD `cancellation_reason` VARCHAR(255) NULL DEFAULT NULL AFTER `canceled_at`;
 UPDATE `#__zkusebny_config` SET `value` = '15' WHERE `key` = 'packup_minutes';

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>com_zkusebny</name>
+    <author>Arpád Horák</author>
+    <creationDate>2025-11-11</creationDate>
+    <copyright>(C) 2025 Arpád Horák</copyright>
+    <license>GPL-2.0-or-later</license>
+    <version>6.1.0</version>
+    <description>COM_ZKUSEBNY_XML_DESCRIPTION</description>
+
+    <namespace path="src">Zkusebny\Component\Zkusebny</namespace>
+
+    <!-- Web: components/com_zkusebny -->
+    <files folder="site">
+        <folder>cron</folder>
+        <folder>forms</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <media destination="com_zkusebny" folder="media">
+        <folder>js</folder>
+        <folder>css</folder>
+    </media>
+
+    <languages>
+        <language tag="cs-CZ">language/cs-CZ/com_zkusebny.ini</language>
+    </languages>
+
+    <!-- Administrace: administrator/components/com_zkusebny -->
+    <administration>
+        <menu link="index.php?option=com_zkusebny">COM_ZKUSEBNY</menu>
+        <submenu>
+            <menu link="option=com_zkusebny&amp;view=reservations">COM_ZKUSEBNY_MENU_RESERVATIONS</menu>
+            <menu link="option=com_zkusebny&amp;view=rooms">COM_ZKUSEBNY_MENU_ROOMS</menu>
+            <menu link="option=com_zkusebny&amp;view=locations">COM_ZKUSEBNY_MENU_LOCATIONS</menu>
+            <menu link="option=com_zkusebny&amp;view=settings">COM_ZKUSEBNY_MENU_SETTINGS</menu>
+        </submenu>
+        <files folder="administrator">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>forms</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages>
+            <language tag="cs-CZ">language/cs-CZ/com_zkusebny.ini</language>
+            <language tag="cs-CZ">language/cs-CZ/com_zkusebny.sys.ini</language>
+        </languages>
+    </administration>
+
+    <!-- API: api/components/com_zkusebny -->
+    <api>
+        <files folder="api">
+            <folder>src</folder>
+        </files>
+    </api>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/mysql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/mysql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
+</extension>
