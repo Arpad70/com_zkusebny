@@ -36,7 +36,9 @@ class PushController extends BaseController
 
         $db    = $this->getDatabase();
         $query = 'REPLACE INTO ' . $db->quoteName('#__zkusebny_push')
-            . ' (' . $db->quoteName('user_id') . ', ' . $db->quoteName('player_id') . ') VALUES (:uid, :pid)';
+            . ' (' . $db->quoteName('user_id') . ', ' . $db->quoteName('player_id')
+            . ', ' . $db->quoteName('created_at') . ', ' . $db->quoteName('updated_at') . ')'
+            . ' VALUES (:uid, :pid, UTC_TIMESTAMP(), UTC_TIMESTAMP())';
         $stmt  = $db->getQuery(true)->setQuery($query)
             ->bind(':uid', $userId, ParameterType::INTEGER)
             ->bind(':pid', $playerId);

@@ -63,6 +63,7 @@ foreach ($db->setQuery($query)->loadObjectList() as $r) {
     $reason    = 'Nezaplaceno včas';
     $update    = $db->getQuery(true)
         ->update($db->quoteName('#__zkusebny_reservations'))
+        ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
         ->set($db->quoteName('state') . ' = :cancelled')
         ->set($db->quoteName('canceled_at') . ' = :now')
         ->set($db->quoteName('cancellation_reason') . ' = :reason')
@@ -113,6 +114,7 @@ foreach ($byRoom as $roomId => $ids) {
 
     $update = $db->getQuery(true)
         ->update($db->quoteName('#__zkusebny_reservations'))
+        ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
         ->set($db->quoteName('state') . ' = :finished')
         ->whereIn($db->quoteName('id'), $ids)
         ->where($db->quoteName('state') . ' = :state')

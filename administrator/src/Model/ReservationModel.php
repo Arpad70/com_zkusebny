@@ -124,6 +124,7 @@ class ReservationModel extends AdminModel
         $cancelled = ZkusebnyHelper::STATE_CANCELLED;
         $update    = $db->getQuery(true)
             ->update($db->quoteName('#__zkusebny_reservations'))
+            ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
             ->set($db->quoteName('state') . ' = :cancelled')
             ->set($db->quoteName('canceled_at') . ' = :now')
             ->where($db->quoteName('id') . ' = :id')
