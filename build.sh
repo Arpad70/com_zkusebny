@@ -9,12 +9,31 @@ cd "$(dirname "$0")"
 
 REPO="Arpad70/com_zkusebny"
 
-rm -rf dist && mkdir -p dist/tmp
+# Balíček je reprodukovatelný: ze stejného commitu vznikne vždy zip se stejným
+# SHA-256. Soubory se kopírují do dočasné složky, dostanou čas posledního commitu
+# a jednotná práva a do zipu jdou seřazené, bez adresářů a bez UID/GID (-X -D).
+export TZ=UTC LC_ALL=C
+STAMP=$(git log -1 --format=%ct 2>/dev/null || echo 0)
 
-zip -qr dist/tmp/com_zkusebny.zip zkusebny.xml LICENSE administrator site api language media
-(cd plugins/webservices/zkusebny && zip -qr ../../../dist/tmp/plg_webservices_zkusebny.zip .)
-cp package/pkg_zkusebny.xml package/script.php dist/tmp/
-(cd dist/tmp && zip -qr ../pkg_zkusebny.zip .)
+# zipdir <složka> <cílový zip>: zabalí obsah složky deterministicky
+zipdir() {
+    local src="$1" out
+    out="$(realpath "$2")"
+    find "$src" -type d -exec chmod 755 {} +
+    find "$src" -type f -exec chmod 644 {} +
+    find "$src" -exec touch -h -d "@${STAMP}" {} +
+    (cd "$src" && find . -type f | sed 's#^\./##' | sort | zip -qX -D "$out" -@)
+}
+
+rm -rf dist && mkdir -p dist/tmp/com dist/tmp/plg dist/tmp/pkg
+
+cp -r zkusebny.xml LICENSE administrator site api language media dist/tmp/com/
+cp -r plugins/webservices/zkusebny/. dist/tmp/plg/
+cp package/pkg_zkusebny.xml package/script.php dist/tmp/pkg/
+
+zipdir dist/tmp/com dist/tmp/pkg/com_zkusebny.zip
+zipdir dist/tmp/plg dist/tmp/pkg/plg_webservices_zkusebny.zip
+zipdir dist/tmp/pkg dist/pkg_zkusebny.zip
 rm -rf dist/tmp
 
 echo "Hotovo: dist/pkg_zkusebny.zip"
