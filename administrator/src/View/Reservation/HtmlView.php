@@ -15,6 +15,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
 use Joomla\CMS\Toolbar\ToolbarHelper;
+use Zkusebny\Component\Zkusebny\Administrator\Helper\SmsHelper;
 
 class HtmlView extends BaseHtmlView
 {
@@ -22,11 +23,15 @@ class HtmlView extends BaseHtmlView
 
     public $item;
 
+    /** @var  object[]  SMS k rezervaci (historie a doručenky) */
+    public $sms = [];
+
     public function display($tpl = null)
     {
         $model      = $this->getModel();
         $this->form = $model->getForm();
         $this->item = $model->getItem();
+        $this->sms  = SmsHelper::forReservation((int) ($this->item->id ?? 0));
 
         if ($errors = $model->getErrors()) {
             throw new \Exception(implode("\n", array_map('strval', $errors)), 500);

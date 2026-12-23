@@ -60,5 +60,5 @@ foreach ($db->setQuery($query)->loadObjectList() as $r) {
         sprintf(Text::_('COM_ZKUSEBNY_EMAIL_REMIND_BODY'), $user->name, RoomHelper::label($room), $start)
     );
     H::sendPush((int) $user->id, Text::sprintf('COM_ZKUSEBNY_PUSH_REMIND', $title), Text::_('COM_ZKUSEBNY_EMAIL_REMIND_SUBJECT'));
-    H::sendUserSms($user, Text::sprintf('COM_ZKUSEBNY_SMS_REMIND', $title, $start), 'zk-remind-' . $id);
+    H::sendUserSms($user, Text::sprintf('COM_ZKUSEBNY_SMS_REMIND', $title, $start), 'zk-remind-' . $id, (int) $id);
 }

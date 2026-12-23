@@ -28,6 +28,8 @@ $this->getDocument()->getWebAssetManager()
             <li><?php echo \Joomla\CMS\Language\Text::_('COM_ZKUSEBNY_SETTINGS_URL_READER'); ?>
                 <code>POST <?php echo $this->escape(\Zkusebny\Component\Zkusebny\Administrator\Helper\ComgateHelper::siteRoot() . 'api/index.php/v1/zkusebny/access/verify'); ?></code>
                 <br><small><?php echo \Joomla\CMS\Language\Text::_('COM_ZKUSEBNY_SETTINGS_URL_READER_ROOMS'); ?></small></li>
+            <li><?php echo \Joomla\CMS\Language\Text::_('COM_ZKUSEBNY_SETTINGS_URL_SMS_WEBHOOK'); ?>
+                <code><?php echo $this->escape(\Zkusebny\Component\Zkusebny\Administrator\Helper\SmsHelper::webhookUrl()); ?></code></li>
         </ul>
     </div>
 

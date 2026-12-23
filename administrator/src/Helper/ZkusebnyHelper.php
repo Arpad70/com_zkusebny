@@ -130,8 +130,9 @@ abstract class ZkusebnyHelper
 
     /**
      * @param  string  $idempotencyKey  volitelný klíč proti dvojímu odeslání při opakování (TopSMS Idempotency-Key)
+     * @param  int     $reservationId   rezervace, ke které SMS patří (historie a doručenky)
      */
-    public static function sendUserSms(User $user, string $message, string $idempotencyKey = ''): bool
+    public static function sendUserSms(User $user, string $message, string $idempotencyKey = '', int $reservationId = 0): bool
     {
         if (!$user->id || self::config('sms_enabled') !== '1') {
             return false;
@@ -139,14 +140,14 @@ abstract class ZkusebnyHelper
 
         $phone = self::userPhone($user);
 
-        return $phone !== '' && self::sendSms($phone, $message, $idempotencyKey);
+        return $phone !== '' && self::sendSms($phone, $message, $idempotencyKey, $reservationId, (int) $user->id);
     }
 
-    public static function sendAdminSms(string $message): bool
+    public static function sendAdminSms(string $message, int $reservationId = 0): bool
     {
         $phone = self::config('admin_phone');
 
-        return $phone !== '' && self::config('sms_enabled') === '1' && self::sendSms($phone, $message);
+        return $phone !== '' && self::config('sms_enabled') === '1' && self::sendSms($phone, $message, '', $reservationId);
     }
 
     /**
@@ -195,8 +196,9 @@ abstract class ZkusebnyHelper
     /**
      * Odeslání SMS přes TopSMS REST API (https://www.topsms.cz/api-integrace/rest-api).
      * Přístupové údaje (Client ID, Secret, odesílatel) se nastavují v administraci.
+     * Každý pokus se zapíše do historie SMS (SmsHelper), doručenku pak pošle TopSMS na webhook.
      */
-    public static function sendSms(string $phone, string $message, string $idempotencyKey = ''): bool
+    public static function sendSms(string $phone, string $message, string $idempotencyKey = '', int $reservationId = 0, int $userId = 0): bool
     {
         $phone    = self::normalizePhone($phone);
         $clientId = self::config('topsms_client_id');
@@ -204,6 +206,10 @@ abstract class ZkusebnyHelper
 
         if ($phone === '' || $clientId === '' || $secret === '') {
             Log::add('com_zkusebny SMS: chybí číslo nebo přístupové údaje TopSMS', Log::WARNING, 'com_zkusebny');
+
+            if ($phone !== '') {
+                SmsHelper::record($phone, $message, SmsHelper::STATUS_ERROR, ['code' => 'not_configured', 'error' => 'TopSMS není nastavené'], $reservationId, $userId);
+            }
 
             return false;
         }
@@ -237,6 +243,8 @@ abstract class ZkusebnyHelper
             $body = json_decode((string) $response->getBody(), true) ?: [];
 
             if ($code === 200 && !empty($body['ok'])) {
+                SmsHelper::record($phone, $message, SmsHelper::STATUS_SENT, $body, $reservationId, $userId);
+
                 return true;
             }
 
@@ -245,8 +253,14 @@ abstract class ZkusebnyHelper
                 Log::WARNING,
                 'com_zkusebny'
             );
+
+            SmsHelper::record($phone, $message, SmsHelper::STATUS_ERROR, [
+                'code'  => (string) ($body['code'] ?? 'http_' . $code),
+                'error' => (string) ($body['error'] ?? ''),
+            ], $reservationId, $userId);
         } catch (\Throwable $e) {
             Log::add('com_zkusebny TopSMS: ' . $e->getMessage(), Log::WARNING, 'com_zkusebny');
+            SmsHelper::record($phone, $message, SmsHelper::STATUS_ERROR, ['code' => 'connection', 'error' => $e->getMessage()], $reservationId, $userId);
         }
 
         return false;
@@ -304,10 +318,10 @@ abstract class ZkusebnyHelper
     }
 
     /** Pošle e-mail, SMS a push jednomu uživateli. */
-    public static function notifyUser(User $user, string $subject, string $message, string $smsKey = ''): void
+    public static function notifyUser(User $user, string $subject, string $message, string $smsKey = '', int $reservationId = 0): void
     {
         self::sendUserMail($user, $subject, $message);
-        self::sendUserSms($user, $message, $smsKey);
+        self::sendUserSms($user, $message, $smsKey, $reservationId);
         self::sendPush((int) $user->id, $message, $subject);
     }
 
@@ -332,8 +346,8 @@ abstract class ZkusebnyHelper
             \sprintf(Text::_('COM_ZKUSEBNY_EMAIL_ADMIN_BODY'), $label, self::formatDate($reservation->slot_start), $hours)
         );
 
-        self::sendUserSms($user, Text::sprintf('COM_ZKUSEBNY_SMS_NEW', $title, self::formatDate($reservation->slot_start, $user)), 'zk-new-' . (int) $reservation->id);
-        self::sendAdminSms(Text::sprintf('COM_ZKUSEBNY_SMS_ADMIN_NEW', $title, self::formatDate($reservation->slot_start)));
+        self::sendUserSms($user, Text::sprintf('COM_ZKUSEBNY_SMS_NEW', $title, self::formatDate($reservation->slot_start, $user)), 'zk-new-' . (int) $reservation->id, (int) $reservation->id);
+        self::sendAdminSms(Text::sprintf('COM_ZKUSEBNY_SMS_ADMIN_NEW', $title, self::formatDate($reservation->slot_start)), (int) $reservation->id);
     }
 
     /** Notifikace po zrušení rezervace (web, API i administrace). */

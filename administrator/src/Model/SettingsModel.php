@@ -21,7 +21,7 @@ use Zkusebny\Component\Zkusebny\Administrator\Helper\ZkusebnyHelper;
 class SettingsModel extends FormModel
 {
     /** Tajné hodnoty se do formuláře neposílají; prázdné pole při uložení = ponechat původní. */
-    private const SECRETS = ['topsms_secret', 'onesignal_api_key', 'comgate_secret'];
+    private const SECRETS = ['topsms_secret', 'topsms_webhook_secret', 'onesignal_api_key', 'comgate_secret'];
 
     public function getForm($data = [], $loadData = true)
     {

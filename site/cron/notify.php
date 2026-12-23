@@ -53,7 +53,7 @@ $query = $db->getQuery(true)
 
 foreach ($db->setQuery($query)->loadObjectList() as $r) {
     if ($claim((int) $r->id, 'start_notified')) {
-        H::notifyUser(H::user((int) $r->user_id), Text::_('COM_ZKUSEBNY_NOTIFY_START_SUBJECT'), Text::sprintf('COM_ZKUSEBNY_NOTIFY_START_BODY', RoomHelper::label(RoomHelper::get((int) $r->room_id))), 'zk-start-' . (int) $r->id);
+        H::notifyUser(H::user((int) $r->user_id), Text::_('COM_ZKUSEBNY_NOTIFY_START_SUBJECT'), Text::sprintf('COM_ZKUSEBNY_NOTIFY_START_BODY', RoomHelper::label(RoomHelper::get((int) $r->room_id))), 'zk-start-' . (int) $r->id, (int) $r->id);
     }
 }
 
@@ -73,6 +73,6 @@ $query = $db->getQuery(true)
 
 foreach ($db->setQuery($query)->loadObjectList() as $r) {
     if ($claim((int) $r->id, 'notified')) {
-        H::notifyUser(H::user((int) $r->user_id), Text::_('COM_ZKUSEBNY_NOTIFY_END_SUBJECT'), Text::sprintf('COM_ZKUSEBNY_NOTIFY_END_BODY', RoomHelper::get((int) $r->room_id)->title ?? '?'), 'zk-end-' . (int) $r->id);
+        H::notifyUser(H::user((int) $r->user_id), Text::_('COM_ZKUSEBNY_NOTIFY_END_SUBJECT'), Text::sprintf('COM_ZKUSEBNY_NOTIFY_END_BODY', RoomHelper::get((int) $r->room_id)->title ?? '?'), 'zk-end-' . (int) $r->id, (int) $r->id);
     }
 }
