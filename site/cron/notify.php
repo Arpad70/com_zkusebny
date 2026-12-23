@@ -27,6 +27,7 @@ $active = H::STATE_ACTIVE;
 $claim = static function (int $id, string $flag) use ($db): bool {
     $query = $db->getQuery(true)
         ->update($db->quoteName('#__zkusebny_reservations'))
+        ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
         ->set($db->quoteName($flag) . ' = 1')
         ->where($db->quoteName('id') . ' = :id')
         ->where($db->quoteName($flag) . ' = 0')

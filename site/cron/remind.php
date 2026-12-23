@@ -38,6 +38,7 @@ foreach ($db->setQuery($query)->loadObjectList() as $r) {
     $id    = (int) $r->id;
     $claim = $db->getQuery(true)
         ->update($db->quoteName('#__zkusebny_reservations'))
+        ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
         ->set($db->quoteName('reminded') . ' = 1')
         ->where($db->quoteName('id') . ' = :id')
         ->where($db->quoteName('reminded') . ' = 0')

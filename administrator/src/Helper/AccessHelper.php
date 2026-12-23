@@ -64,6 +64,7 @@ abstract class AccessHelper
 
         $query = $db->getQuery(true)
             ->update($db->quoteName('#__zkusebny_reservations'))
+            ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
             ->set($db->quoteName('payment_status') . ' = :paid')
             ->set($db->quoteName('paid_at') . ' = :now')
             ->where($db->quoteName('id') . ' = :id')
@@ -109,6 +110,7 @@ abstract class AccessHelper
             $code  = bin2hex(random_bytes(32));
             $query = $db->getQuery(true)
                 ->update($db->quoteName('#__zkusebny_reservations'))
+                ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
                 ->set($db->quoteName('access_code') . ' = :code')
                 ->where($db->quoteName('id') . ' = :id')
                 ->where($db->quoteName('access_code') . ' IS NULL')
@@ -122,6 +124,7 @@ abstract class AccessHelper
         if (!$resend) {
             $query = $db->getQuery(true)
                 ->update($db->quoteName('#__zkusebny_reservations'))
+                ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
                 ->set($db->quoteName('access_sent') . ' = 1')
                 ->where($db->quoteName('id') . ' = :id')
                 ->where($db->quoteName('access_sent') . ' = 0')
@@ -241,6 +244,7 @@ abstract class AccessHelper
         $id     = (int) $r->id;
         $update = $db->getQuery(true)
             ->update($db->quoteName('#__zkusebny_reservations'))
+            ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
             ->set($db->quoteName('unlocked_at') . ' = :now')
             ->where($db->quoteName('id') . ' = :id')
             ->where($db->quoteName('unlocked_at') . ' IS NULL')

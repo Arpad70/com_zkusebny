@@ -121,6 +121,16 @@ class ReservationTable extends Table
                 return false;
             }
 
+            // Časy v UTC jako ostatní sloupce; databázový výchozí čas by byl
+            // v časovém pásmu připojení (systémové pásmo serveru).
+            $now = (new Date())->toSql();
+
+            if (empty($this->id)) {
+                $this->created_at = $now;
+            }
+
+            $this->updated_at = $now;
+
             return parent::store($updateNulls);
         } finally {
             $db->setQuery('SELECT RELEASE_LOCK(' . $db->quote($lock) . ')')->loadResult();

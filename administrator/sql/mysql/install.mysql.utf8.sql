@@ -23,8 +23,8 @@ CREATE TABLE IF NOT EXISTS `#__zkusebny_reservations` (
   `unlocked_at` datetime NULL DEFAULT NULL,
   `canceled_at` datetime NULL DEFAULT NULL,
   `cancellation_reason` varchar(255) NULL DEFAULT NULL,
-  `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` datetime NULL DEFAULT NULL,
+  `updated_at` datetime NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_user_id` (`user_id`),
   KEY `idx_room_slot` (`room_id`, `state`, `slot_start`, `slot_end`),
@@ -65,8 +65,8 @@ CREATE TABLE IF NOT EXISTS `#__zkusebny_push` (
   `user_id` int(11) NOT NULL,
   `player_id` varchar(64) NOT NULL,
   `device_type` varchar(20) DEFAULT 'web',
-  `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at` datetime NULL DEFAULT NULL,
+  `updated_at` datetime NULL DEFAULT NULL,
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `uk_player_id` (`player_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -77,6 +77,7 @@ abstract class ComgateHelper
         $id    = (int) $reservation->id;
         $query = $db->getQuery(true)
             ->update($db->quoteName('#__zkusebny_reservations'))
+            ->set($db->quoteName('updated_at') . ' = UTC_TIMESTAMP()')
             ->set($db->quoteName('payment_trans_id') . ' = :tid')
             ->set($db->quoteName('payment_redirect') . ' = :url')
             ->where($db->quoteName('id') . ' = :id')
