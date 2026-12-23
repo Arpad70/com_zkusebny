@@ -17,5 +17,7 @@
     <languages>
         <language tag="cs-CZ">language/cs-CZ/plg_webservices_zkusebny.ini</language>
         <language tag="cs-CZ">language/cs-CZ/plg_webservices_zkusebny.sys.ini</language>
+        <language tag="en-GB">language/en-GB/plg_webservices_zkusebny.ini</language>
+        <language tag="en-GB">language/en-GB/plg_webservices_zkusebny.sys.ini</language>
     </languages>
 </extension>
