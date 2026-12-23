@@ -7,7 +7,7 @@
     <creationDate>2026-12</creationDate>
     <copyright>(C) 2025 Arpád Horák</copyright>
     <license>GPL-3.0-or-later</license>
-    <version>6.1.1</version>
+    <version>6.1.2</version>
     <description>PLG_WEBSERVICES_ZKUSEBNY_XML_DESCRIPTION</description>
     <namespace path="src">Zkusebny\Plugin\WebServices\Zkusebny</namespace>
     <files>

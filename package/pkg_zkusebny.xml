@@ -8,7 +8,7 @@
     <creationDate>2026-12</creationDate>
     <copyright>(C) 2025 Arpád Horák</copyright>
     <license>GPL-3.0-or-later</license>
-    <version>6.1.1</version>
+    <version>6.1.2</version>
     <description>Zkušebny – rezervace, ovládání osvětlení a REST API</description>
     <scriptfile>script.php</scriptfile>
     <files>
