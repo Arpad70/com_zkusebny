@@ -7,12 +7,12 @@
         <element>pkg_zkusebny</element>
         <type>package</type>
         <client>site</client>
-        <version>6.1.4</version>
-        <infourl title="Zkušebny 6.1.4">https://github.com/Arpad70/com_zkusebny/releases/tag/v6.1.4</infourl>
+        <version>6.1.5</version>
+        <infourl title="Zkušebny 6.1.5">https://github.com/Arpad70/com_zkusebny/releases/tag/v6.1.5</infourl>
         <downloads>
-            <downloadurl type="full" format="zip">https://github.com/Arpad70/com_zkusebny/releases/download/v6.1.4/pkg_zkusebny.zip</downloadurl>
+            <downloadurl type="full" format="zip">https://github.com/Arpad70/com_zkusebny/releases/download/v6.1.5/pkg_zkusebny.zip</downloadurl>
         </downloads>
-        <sha256>a9641af882bd749cf92096bfd9b4090f837cba68010ac64e9aef0d17d7fe1b3b</sha256>
+        <sha256>29d63f240fb6bb5b54edf1113842958b7474823f913a48bf9431790a288dead9</sha256>
         <maintainer>Arpád Horák</maintainer>
         <maintainerurl>https://arpad-horak.cz</maintainerurl>
         <targetplatform name="joomla" version="6\.[0-9]+"/>

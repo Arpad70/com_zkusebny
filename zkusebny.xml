@@ -7,7 +7,7 @@
     <creationDate>2025-11-11</creationDate>
     <copyright>(C) 2025 Arpád Horák</copyright>
     <license>GPL-3.0-or-later</license>
-    <version>6.1.4</version>
+    <version>6.1.5</version>
     <description>COM_ZKUSEBNY_XML_DESCRIPTION</description>
 
     <namespace path="src">Zkusebny\Component\Zkusebny</namespace>
@@ -27,6 +27,7 @@
 
     <languages>
         <language tag="cs-CZ">language/cs-CZ/com_zkusebny.ini</language>
+        <language tag="en-GB">language/en-GB/com_zkusebny.ini</language>
     </languages>
 
     <!-- Administrace: administrator/components/com_zkusebny -->
@@ -50,6 +51,8 @@
         <languages>
             <language tag="cs-CZ">language/cs-CZ/com_zkusebny.ini</language>
             <language tag="cs-CZ">language/cs-CZ/com_zkusebny.sys.ini</language>
+            <language tag="en-GB">language/en-GB/com_zkusebny.ini</language>
+            <language tag="en-GB">language/en-GB/com_zkusebny.sys.ini</language>
         </languages>
     </administration>
 
