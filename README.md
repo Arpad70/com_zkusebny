@@ -49,6 +49,10 @@ Hesla a klíče se po uložení nezobrazují. Když pole necháte prázdné, ulo
 
 V horní části stránky Nastavení je **URL pro předání výsledku platby**. Zadejte ji v portálu Comgate u propojení obchodu.
 
+Comgate přijímá expiraci platby od 30 minut do 7 dní. Komponenta proto kratší lhůtu pro požadavek na bránu zvýší na 30 minut. Pokud už byla platba založena a je stále ve stavu PENDING nebo AUTHORIZED, cron rezervaci podrží do vyřešení platby, i když původní lhůta rezervace uplynula.
+
+Při chybě zahájení platby zkontrolujte soubor `com_zkusebny.payments.php` v adresáři logů nastaveném v Joomle. Obsahuje chybové kódy Comgate, chyby HTTP, neplatné odpovědi a chybějící konfiguraci; nezapisuje přístupové údaje ani osobní údaje zákazníka.
+
 ### Pobočky a zkušebny
 
 1. V sekci **Pobočky** založte adresy.
@@ -162,6 +166,8 @@ Když kontrola selže, release se nevytvoří. Chybný tag pak smažte (`git pus
 Ručně jde balíček s `updates.xml` sestavit přes `./build.sh release`.
 
 ## Vývoj
+
+Izolované regresní testy plateb (bez síťových požadavků a skutečných plateb): `php tests/comgate.php`.
 
 ```
 administrator/   administrace, helpery (Comgate, TopSMS, Shelly, QR), tabulky, SQL a migrace

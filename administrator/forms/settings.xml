@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<form>
+<form addfieldprefix="Zkusebny\Component\Zkusebny\Administrator\Field">
     <fieldset name="room" label="COM_ZKUSEBNY_SETTINGS_ROOM" description="COM_ZKUSEBNY_SETTINGS_DEFAULTS_DESC">
         <field name="packup_minutes"
                type="number"
@@ -31,6 +31,7 @@
         </field>
         <field name="topsms_client_id" type="text" label="COM_ZKUSEBNY_SETTINGS_TOPSMS_CLIENT_ID" description="COM_ZKUSEBNY_SETTINGS_TOPSMS_DESC" filter="string" showon="sms_enabled:1" />
         <field name="topsms_secret" type="password" label="COM_ZKUSEBNY_SETTINGS_TOPSMS_SECRET" description="COM_ZKUSEBNY_SETTINGS_SECRET_KEEP" autocomplete="new-password" filter="raw" showon="sms_enabled:1" />
+        <field name="topsms_webhook_url" type="smswebhookurl" label="COM_ZKUSEBNY_SETTINGS_TOPSMS_WEBHOOK_URL" description="COM_ZKUSEBNY_SETTINGS_TOPSMS_WEBHOOK_URL_DESC" showon="sms_enabled:1" />
         <field name="topsms_webhook_secret" type="password" label="COM_ZKUSEBNY_SETTINGS_TOPSMS_WEBHOOK_SECRET" description="COM_ZKUSEBNY_SETTINGS_TOPSMS_WEBHOOK_SECRET_DESC" autocomplete="new-password" filter="raw" showon="sms_enabled:1" />
         <field name="topsms_sender" type="text" label="COM_ZKUSEBNY_SETTINGS_TOPSMS_SENDER" description="COM_ZKUSEBNY_SETTINGS_TOPSMS_SENDER_DESC" maxlength="11" filter="string" showon="sms_enabled:1" />
         <field name="admin_phone" type="tel" label="COM_ZKUSEBNY_SETTINGS_ADMIN_PHONE" description="COM_ZKUSEBNY_SETTINGS_ADMIN_PHONE_DESC" filter="string" showon="sms_enabled:1" />

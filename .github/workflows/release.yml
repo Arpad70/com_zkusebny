@@ -51,6 +51,9 @@ jobs:
             php -r 'libxml_use_internal_errors(true); if (!simplexml_load_file($argv[1])) { fwrite(STDERR, "Neplatné XML: {$argv[1]}\n"); exit(1); }' "$f"
           done
 
+      - name: Regresní testy plateb
+        run: php tests/comgate.php
+
       - name: Sestavení balíčku
         run: |
           ./build.sh release

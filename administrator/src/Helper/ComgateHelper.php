@@ -52,6 +52,7 @@ abstract class ComgateHelper
         }
 
         if (!self::isConfigured()) {
+            self::logFailure('Payment configuration is missing; reservation=' . (int) $reservation->id);
             throw new \RuntimeException('Platební brána není nastavená.');
         }
 
@@ -110,7 +111,8 @@ abstract class ComgateHelper
      */
     public static function createPayment(object $reservation, User $user, string $returnUrl): array
     {
-        $timeout = max(5, (int) ZkusebnyHelper::config('payment_timeout_minutes', '30'));
+        // Comgate accepts expiration times between 30 minutes and 7 days.
+        $timeout = min(10080, max(30, (int) ZkusebnyHelper::config('payment_timeout_minutes', '30')));
 
         $payload = [
             'merchant'      => ZkusebnyHelper::config('comgate_merchant'),
@@ -136,6 +138,8 @@ abstract class ComgateHelper
         $response = self::request('POST', '/payment.json', $payload);
 
         if ((int) ($response['code'] ?? -1) !== 0 || empty($response['transId']) || empty($response['redirect'])) {
+            self::logFailure('Invalid create response; reservation=' . (int) $reservation->id
+                . '; code=' . (int) ($response['code'] ?? -1));
             throw new \RuntimeException('Comgate: ' . ($response['message'] ?? 'neznámá chyba') . ' (kód ' . ($response['code'] ?? '?') . ')');
         }
 
@@ -158,6 +162,7 @@ abstract class ComgateHelper
         $response = self::request('GET', '/payment/transId/' . rawurlencode($transId) . '.json');
 
         if ((int) ($response['code'] ?? -1) !== 0 || empty($response['status'])) {
+            self::logFailure('Invalid status response; code=' . (int) ($response['code'] ?? -1));
             throw new \RuntimeException('Comgate: ' . ($response['message'] ?? 'neznámá chyba') . ' (kód ' . ($response['code'] ?? '?') . ')');
         }
 
@@ -195,7 +200,8 @@ abstract class ComgateHelper
                 $response = $http->get(self::BASE . $path, $headers, 20);
             }
         } catch (\Throwable $e) {
-            Log::add('com_zkusebny Comgate: ' . $e->getMessage(), Log::ERROR, 'com_zkusebny');
+            // Transport exception messages can contain request headers or credentials.
+            self::logFailure('Transport failure; method=' . $method . '; exception=' . get_class($e));
 
             throw new \RuntimeException('Comgate není dostupný.', 0, $e);
         }
@@ -203,11 +209,28 @@ abstract class ComgateHelper
         $body = json_decode((string) $response->getBody(), true);
 
         if (!\is_array($body)) {
-            Log::add('com_zkusebny Comgate HTTP ' . $response->getStatusCode() . ': neplatná odpověď', Log::ERROR, 'com_zkusebny');
+            self::logFailure('Invalid JSON response; method=' . $method . '; HTTP=' . $response->getStatusCode());
 
             throw new \RuntimeException('Comgate vrátil neplatnou odpověď (HTTP ' . $response->getStatusCode() . ').');
         }
 
+        if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 300) {
+            self::logFailure('HTTP failure; method=' . $method . '; HTTP=' . $response->getStatusCode()
+                . '; code=' . (int) ($body['code'] ?? -1));
+
+            throw new \RuntimeException('Comgate vrátil chybu HTTP ' . $response->getStatusCode() . '.');
+        }
+
         return $body;
+    }
+
+    private static function logFailure(string $message): void
+    {
+        try {
+            Log::addLogger(['text_file' => 'com_zkusebny.payments.php'], Log::ALL, ['com_zkusebny.payment']);
+            Log::add($message, Log::ERROR, 'com_zkusebny.payment');
+        } catch (\Throwable $e) {
+            // Logging must not interrupt reservation handling when the log directory is unwritable.
+        }
     }
 }
